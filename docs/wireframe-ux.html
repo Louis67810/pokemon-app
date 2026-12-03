@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe UX — app collection (Copy)</title>
+<style>
+/* VOICE: wireframe UX, sobre, aucune DA — seulement structure, hiérarchie et interactions
+   IDEA: un prototype cliquable dans un iPhone, façon composants shadcn en dark mode
+   PICTURE: le téléphone au centre, plan du site à gauche, notes UX à droite
+   COLOUR and TYPE: niveaux de gris zinc, une seule police système, aucun accent coloré
+   LAYOUT: 3 colonnes au-dessus de 1100px, téléphone seul en dessous */
+:root{color-scheme:dark;--bg:#09090b;--page:#050506;--card:#111113;--muted:#18181b;--b:#27272a;--b2:#3f3f46;--fg:#fafafa;--m:#a1a1aa;--d:#71717a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--page);color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr) 320px;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--fg)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* side panels */
+aside{height:100vh;overflow:auto;padding:20px 16px;border-color:var(--b);border-style:solid;border-width:0}
+#map{border-right-width:1px}#notes{border-left-width:1px}
+aside h1{font-size:15px;font-weight:600}
+aside .sub{color:var(--d);font-size:12px;margin:2px 0 16px}
+.grp{color:var(--d);font-size:12px;margin:14px 0 4px;padding-left:8px}
+.lnk{display:flex;width:100%;text-align:left;padding:6px 8px;border-radius:6px;color:var(--m);font-size:13px}
+.lnk:hover{background:var(--muted);color:var(--fg)}.lnk.on{background:var(--muted);color:var(--fg);font-weight:500}
+#notes h2{font-size:15px;font-weight:600;margin-bottom:12px}
+#notes h3{font-size:12px;color:var(--d);font-weight:500;margin:16px 0 6px}
+#notes li{margin:0 0 6px 16px;color:var(--m);font-size:13px}
+#notes .tag{display:inline-block;border:1px solid var(--b);border-radius:999px;padding:1px 8px;font-size:11px;color:var(--m);margin:0 4px 4px 0}
+/* stage + phone */
+main{display:grid;place-items:center;overflow:auto;padding:24px}
+.phone{width:390px;height:844px;border-radius:52px;border:10px solid #1c1c1f;box-shadow:0 0 0 1px #2a2a2e;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.status{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:13px;font-weight:600}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#000}
+#scr{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}#scr::-webkit-scrollbar{display:none}
+.pad{padding:0 16px 24px}
+/* tab bar */
+.tabbar{position:absolute;left:12px;right:12px;bottom:14px;height:62px;z-index:10;border:1px solid var(--b2);border-radius:999px;display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px;background:rgba(17,17,19,.9);backdrop-filter:blur(14px)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--d)}
+.tab.on{color:var(--fg)}
+.tab.scan .bub{width:48px;height:48px;border-radius:999px;background:var(--fg);color:#09090b;display:grid;place-items:center;margin:0}
+.tab.scan .bub svg{width:24px;height:24px}
+.cf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px calc(50% - 70px) 6px;scrollbar-width:none;perspective:700px;margin-top:6px}.cf::-webkit-scrollbar{display:none}
+.cfi{flex:none;width:140px;margin:0 -14px;scroll-snap-align:center;transition:transform .12s,opacity .12s}
+.fold{display:block;width:100%;text-align:center}
+.fbox{position:relative;height:128px}
+.fcards{position:absolute;left:0;right:0;top:0;height:90px;display:flex;justify-content:center;align-items:flex-start}
+.fcards .ph{width:50px;height:70px;margin:0 -7px;flex:none}
+.fcards .ph:nth-child(1){transform:rotate(-9deg) translateY(6px)}.fcards .ph:nth-child(2){transform:translateY(-2px);z-index:1}.fcards .ph:nth-child(3){transform:rotate(9deg) translateY(6px)}
+.ffront{position:absolute;left:0;right:0;bottom:0;height:80px;border-radius:16px;border:1px solid var(--b2);background:rgba(39,39,42,.72);backdrop-filter:blur(8px);display:grid;place-items:center;z-index:2}
+.sticker{width:46px;height:46px;border-radius:99px;background:var(--fg);color:#09090b;display:grid;place-items:center}
+.own{background:#2c2c31!important;border-color:var(--m)!important;color:var(--fg)!important}
+.miss{opacity:.28;filter:grayscale(1);border-style:dashed!important}
+/* header */
+.hd{display:flex;align-items:center;gap:8px;padding:6px 12px 10px;position:sticky;top:0;background:var(--bg);z-index:3}
+.hd .t{flex:1;font-weight:600;font-size:16px;text-align:center}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em;padding:4px 16px 12px;display:flex;align-items:center;gap:8px}
+.big span{flex:1}
+.ib{width:36px;height:36px;border-radius:999px;display:grid;place-items:center;border:1px solid var(--b);color:var(--m)}
+.ib:hover{color:var(--fg);background:var(--muted)}
+/* primitives (shadcn-ish) */
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:14px}
+.btn{height:44px;border-radius:8px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;width:100%}
+.p{background:var(--fg);color:#09090b}.o{border:1px solid var(--b2)}.g{color:var(--m)}
+.btn.sm{height:32px;font-size:13px;width:auto;padding:0 12px}
+.badge{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--b2);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--m);white-space:nowrap}
+.badge.s{background:var(--muted);border-color:var(--muted);color:var(--fg)}
+.lbl{font-size:12px;color:var(--d)}
+.m{color:var(--m)}.d{color:var(--d)}.sm{font-size:12.5px}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+.stack{display:grid;gap:12px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.sec b{font-size:15px}.sec button{font-size:13px;color:var(--m)}
+.seg{display:flex;background:var(--muted);border-radius:8px;padding:3px;gap:2px}
+.seg button{flex:1;height:30px;border-radius:6px;font-size:12.5px;color:var(--m);white-space:nowrap;padding:0 6px}
+.seg button.on{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--b)}
+.ph{background:repeating-linear-gradient(135deg,#17171a 0 6px,#1c1c20 6px 12px);border:1px solid var(--b);border-radius:8px;display:grid;place-items:center;color:var(--d);font-size:11px;text-align:center;padding:4px}
+.cardimg{aspect-ratio:63/88}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--b);width:100%;text-align:left}
+.li:last-child{border-bottom:0}
+.li .ph{width:40px;flex:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.hs>*{scroll-snap-align:start;flex:none}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.input{height:40px;border:1px solid var(--b);border-radius:8px;background:var(--bg);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--d);flex:1}
+.input input{background:none;border:0;outline:0;flex:1;font-size:14px}
+.chip{border:1px solid var(--b2);border-radius:999px;height:32px;padding:0 12px;font-size:12.5px;color:var(--m);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on{background:var(--fg);color:#09090b;border-color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.bar{height:6px;border-radius:9px;background:var(--muted);overflow:hidden}.bar i{display:block;height:100%;background:var(--m)}
+.sw{width:40px;height:24px;border-radius:99px;background:var(--b2);position:relative;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:99px;background:var(--fg);transition:.15s}.sw.on{background:var(--fg)}.sw.on::after{left:19px;background:#09090b}
+.step{width:28px;height:28px;border-radius:6px;border:1px solid var(--b2);display:grid;place-items:center}
+.slot{aspect-ratio:63/88;border:1px dashed var(--b2);border-radius:6px;display:grid;place-items:center;color:var(--d);font-size:11px}
+.note{font-size:11.5px;color:var(--d);text-align:center;margin-top:10px}
+/* sheet */
+#sheet{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20}
+#sheet.on{display:block}
+#sheet .sh{position:absolute;left:0;right:0;bottom:0;max-height:86%;overflow:auto;background:var(--bg);border-top:1px solid var(--b);border-radius:16px 16px 0 0;padding:8px 16px 28px}
+.grab{width:36px;height:5px;border-radius:9px;background:var(--b2);margin:0 auto 12px}
+.opt{display:flex;align-items:center;justify-content:space-between;width:100%;height:44px;border-bottom:1px solid var(--b);text-align:left}
+/* onboarding */
+.ob{display:flex;flex-direction:column;min-height:100%;padding:0 20px 28px}
+.obtop{display:flex;align-items:center;gap:10px;height:40px}
+.prog{flex:1;height:4px;border-radius:9px;background:var(--muted);overflow:hidden}.prog i{display:block;height:100%;background:var(--fg)}
+.ob h2{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:18px 0 8px}
+.ob .body{flex:1}
+.choice{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1px solid var(--b);border-radius:10px;padding:0 14px;text-align:left;margin-bottom:8px}
+.choice.on{border-color:var(--fg);background:var(--muted)}
+.choice .ck{margin-left:auto;width:20px;height:20px;border-radius:99px;border:1px solid var(--b2);display:grid;place-items:center}
+.choice.on .ck{background:var(--fg);color:#09090b;border-color:var(--fg)}
+.choice.on .ck svg{width:13px;height:13px}
+.hold{position:relative;overflow:hidden}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:#d4d4d8}.hold span{position:relative}
+.cam{background:#0d0d0f;position:relative}
+.frame{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:210px;height:293px;border:2px solid var(--m);border-radius:14px}
+@media(max-width:1100px){body{grid-template-columns:1fr}aside{display:none}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{transform:scale(.8) rotateY(70deg);opacity:0}}}
+</style>
+</head>
+<body>
+<aside id="map"></aside>
+<main>
+  <div class="phone">
+    <div class="island"></div>
+    <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+    <div id="scr"></div>
+    <nav class="tabbar" id="tb"></nav>
+    <div id="sheet"><div class="sh" id="shc"></div></div>
+  </div>
+</main>
+<aside id="notes"></aside>
+
+<script>
+{
+const P={link:'<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/>',home:'<path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',coll:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>',scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="6" width="10" height="12" rx="1.5"/>',up:'<path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/>',down:'<path d="M22 17 13.5 8.5 8.5 13.5 2 7"/><path d="M16 17h6v-6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',filter:'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>',sort:'<path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',back:'<path d="m15 18-6-6 6-6"/>',chev:'<path d="m9 18 6-6-6-6"/>',cd:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',binder:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/>',check:'<path d="M20 6 9 17l-5-5"/>',zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',wand:'<path d="m21.6 3.4-1-1L2 21l1 1zM14 7l3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/>',pack:'<path d="M21 8v8a2 2 0 0 1-1 1.7l-7 4a2 2 0 0 1-2 0l-7-4A2 2 0 0 1 3 16V8a2 2 0 0 1 1-1.7l7-4a2 2 0 0 1 2 0l7 4A2 2 0 0 1 21 8"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',swap:'<path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/>',gem:'<path d="M6 3h12l4 6-10 13L2 9z"/><path d="M2 9h20M12 22 8 9l4-6 4 6z"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',tag:'<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12"/><circle cx="12" cy="12" r="3"/>',cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',compass:'<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.4-6.4 2.1 2.1-6.4z"/>',widget:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',dl:'<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'};
+const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${P[n]||''}</svg>`;
+const eur=v=>v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct=v=>(v>0?'+':'')+v.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %';
+
+/* données fictives de démonstration */
+const C=[
+ {id:'c1',n:'Dracaufeu ex',set:'151',no:'199/165',r:'SIR',l:'FR',k:'NM',t:'Brute',p:412.5,ch:4.1,f:'grails',a:9},
+ {id:'c2',n:'Mew ex',set:'151',no:'205/165',r:'Gold',l:'FR',k:'NM',t:'Brute',p:68.9,ch:-2.3,f:'main',a:3},
+ {id:'c3',n:'Pikachu',set:'Évolutions Prismatiques',no:'179/131',r:'SIR',l:'FR',k:'NM',t:'Gradée PSA 10',p:289,ch:12.4,f:'grails',a:12},
+ {id:'c4',n:'Mentali ex',set:'Évolutions Prismatiques',no:'155/131',r:'SIR',l:'FR',k:'EX',t:'Brute',p:142,ch:-6.8,f:'main',a:5},
+ {id:'c5',n:'Lugia V',set:'Tempête Argentée',no:'186/195',r:'Alt Art',l:'EN',k:'NM',t:'Brute',p:174,ch:1.2,f:'grails',a:1},
+ {id:'c6',n:'Ronflex',set:'151',no:'143/165',r:'Commune',l:'FR',k:'NM',t:'Brute',p:0.4,ch:0,f:'main',a:14},
+ {id:'c7',n:'Évoli',set:'Terra Nova (JP)',no:'076/063',r:'AR',l:'JP',k:'NM',t:'Brute',p:21.5,ch:8.9,f:'jp',a:13},
+ {id:'c8',n:'Ectoplasma',set:'Destinées de Paldea',no:'240/091',r:'SIR',l:'FR',k:'GD',t:'Brute',p:36,ch:-1.1,f:'main',a:2},
+ {id:'c9',n:'Display Évolutions Prismatiques',set:'Évolutions Prismatiques',no:'Scellé',r:'Scellé',l:'FR',k:'Neuf',t:'Scellé',p:219,ch:3.3,f:'main',a:7},
+ {id:'c10',n:'Florizarre ex',set:'151',no:'182/165',r:'IR',l:'FR',k:'NM',t:'Brute',p:9.8,ch:-4.2,f:'main',a:11},
+ {id:'c11',n:'Rayquaza VMAX',set:'Évolution Céleste',no:'218/203',r:'Alt Art',l:'EN',k:'EX',t:'Gradée PSA 9',p:520,ch:2.6,f:'grails',a:4},
+ {id:'c12',n:'Psykokwak',set:'151',no:'175/165',r:'IR',l:'JP',k:'NM',t:'Brute',p:14.2,ch:5.7,f:'jp',a:8}
+];
+const F=[
+ {id:'main',n:'Classeur principal',smart:0},
+ {id:'grails',n:'Grails',smart:0},
+ {id:'jp',n:'Japonaises',smart:1,rule:'Langue = JP'},
+ {id:'sell',n:'À vendre',smart:1,rule:'Valeur > 100 € et doublon'}
+];
+const S=[{n:'151',o:142,t:165},{n:'Évolutions Prismatiques',o:61,t:180},{n:'Destinées de Paldea',o:88,t:245},{n:'Tempête Argentée',o:12,t:245},{n:'Évolution Céleste',o:4,t:237}];
+const ALLS=[...S,{n:'Flammes Obsidiennes',o:0,t:230},{n:'Faille Paradoxe',o:0,t:266},{n:'Forces Temporelles',o:0,t:218},{n:'Couronne Stellaire',o:0,t:175},{n:'Mascarade Crépusculaire',o:0,t:226}];
+const SORTS={vd:'Valeur (décroissante)',va:'Valeur (croissante)',ch:'Variation 7 jours',add:'Ajout récent',name:'Nom (A → Z)',no:'Numéro dans le set',rar:'Rareté',set:'Set (date de sortie)'};
+const RORD=['Commune','IR','AR','Alt Art','Gold','SIR','Scellé'];
+
+const st={screen:'home',arg:null,stack:[],tab:'home',seg:'folders',sort:'vd',flt:{l:[],t:[],r:[]},view:'grid',range:'7 j',mode:'Carte',pile:0,ob:0,ans:{},mkt:'Hausses',like:{},cond:'NM',give:['c2','c10'],get:['c4']};
+
+const cardsFor=(fid)=>{let a=C.slice();
+ if(fid){const f=F.find(x=>x.id===fid);a=f.id==='jp'?a.filter(c=>c.l==='JP'):f.id==='sell'?a.filter(c=>c.p>100):a.filter(c=>c.f===fid);}
+ const fl=st.flt;if(fl.l.length)a=a.filter(c=>fl.l.includes(c.l));if(fl.t.length)a=a.filter(c=>fl.t.some(t=>c.t.startsWith(t)));if(fl.r.length)a=a.filter(c=>fl.r.includes(c.r));
+ const s=st.sort;a.sort((x,y)=>s==='vd'?y.p-x.p:s==='va'?x.p-y.p:s==='ch'?y.ch-x.ch:s==='add'?y.a-x.a:s==='name'?x.n.localeCompare(y.n):s==='rar'?RORD.indexOf(y.r)-RORD.indexOf(x.r):s==='set'?x.set.localeCompare(y.set):x.no.localeCompare(y.no));return a;};
+const fval=(fid)=>cardsFor0(fid).reduce((s,c)=>s+c.p,0);
+const cardsFor0=(fid)=>{const f=F.find(x=>x.id===fid);return f.id==='jp'?C.filter(c=>c.l==='JP'):f.id==='sell'?C.filter(c=>c.p>100):C.filter(c=>c.f===fid)};
+const nFlt=()=>st.flt.l.length+st.flt.t.length+st.flt.r.length;
+
+/* navigation */
+const ROOTS=['home','search','collection','scan','market'];
+window.go=(s,arg)=>{st.stack.push([st.screen,st.arg]);st.screen=s;st.arg=arg??null;closeSheet();render(true)};
+window.back=()=>{const p=st.stack.pop();if(p){st.screen=p[0];st.arg=p[1]}else st.screen=st.tab;render(true)};
+window.tab=t=>{st.tab=t;st.stack=[];st.screen=t;st.arg=null;closeSheet();render(true)};
+window.jump=(s,arg,extra)=>{if(s==='onboarding'){st.ob=arg||0}st.stack=[];if(ROOTS.includes(s))st.tab=s;else if(['folder','smartrule','set','allsets'].includes(s)||extra==='coll')st.tab='collection';else if(['scanresult','gradelab'].includes(s))st.tab='scan';else if(['trade','card'].includes(s))st.tab=s==='trade'?'market':st.tab;else if(['profile','favpick','scanmap','paywall','settings','badges','recap','widgets','alerts','breakdown'].includes(s))st.tab='home';
+ if(extra&&extra!=='coll'){st.seg=extra}if(s==='collection'&&extra)st.seg=extra;st.screen=s;st.arg=(s==='onboarding')?null:(arg??null);closeSheet();render(true)};
+window.set=(k,v)=>{st[k]=v;render()};
+window.like=id=>{st.like[id]=!st.like[id];render()};
+window.tog=(g,v)=>{const a=st.flt[g];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);openSheet('filter')};
+window.setSort=k=>{st.sort=k;closeSheet();render()};
+window.clearF=()=>{st.flt={l:[],t:[],r:[]};render()};
+
+const hdr=(t,right='')=>`<div class="hd"><button class="ib" onclick="back()" aria-label="Retour">${ic('back')}</button><div class="t">${t}</div>${right||'<span style="width:36px"></span>'}</div>`;
+const big=(t,right='')=>`<div class="big"><span>${t}</span>${right}</div>`;
+const thumb=(c,cls='')=>`<button class="stack ${cls}" style="gap:6px;text-align:left" onclick="go('card','${c.id}')"><div class="ph cardimg">Carte</div><div><div class="sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.n}</div><div class="row sm"><span class="num">${eur(c.p)}</span><span class="d num">${pct(c.ch)}</span></div></div></button>`;
+const line=(c,right)=>`<button class="li" onclick="go('card','${c.id}')"><div class="ph cardimg">·</div><div class="sp"><div>${c.n}</div><div class="sm d">${c.set} · ${c.no} · ${c.l} · ${c.t}</div></div><div style="text-align:right"><div class="num">${eur(c.p)}</div><div class="sm d num">${right??pct(c.ch)}</div></div></button>`;
+const chart=(h=110)=>`<svg viewBox="0 0 300 ${h}" style="width:100%;height:${h}px;display:block" preserveAspectRatio="none"><polyline fill="none" stroke="#a1a1aa" stroke-width="1.5" points="0,${h*.8} 30,${h*.72} 60,${h*.76} 90,${h*.6} 120,${h*.64} 150,${h*.5} 180,${h*.55} 210,${h*.38} 240,${h*.42} 270,${h*.25} 300,${h*.2}"/><line x1="0" x2="300" y1="${h-1}" y2="${h-1}" stroke="#27272a"/></svg>`;
+
+/* toolbar tri/filtre partagé (Collection > Cartes, Dossier) */
+const toolbar=()=>`<div class="row" style="margin-bottom:10px"><div class="input">${ic('search')}<input placeholder="Nom, numéro, set…"></div></div>
+<div class="row" style="margin-bottom:10px;gap:6px">
+ <button class="chip" onclick="openSheet('sort')">${ic('sort')} ${SORTS[st.sort].split(' (')[0]}</button>
+ <button class="chip ${nFlt()?'on':''}" onclick="openSheet('filter')">${ic('filter')} Filtres${nFlt()?' · '+nFlt():''}</button>
+ <span class="sp"></span>
+ <div class="seg" style="width:84px">${[['grid','grid'],['list','list']].map(([k,i])=>`<button class="${st.view===k?'on':''}" onclick="set('view','${k}')" aria-label="${k}">${ic(i)}</button>`).join('')}</div>
+</div>
+${nFlt()?`<div class="chips" style="margin-bottom:10px">${[...st.flt.l,...st.flt.t,...st.flt.r].map(v=>`<span class="badge s">${v}</span>`).join('')}<button class="badge" onclick="clearF()">Effacer ${ic('x')}</button></div>`:''}`;
+const cardsView=(a)=>{if(!a.length)return`<div class="card" style="text-align:center;padding:28px"><div class="m">Aucune carte ne correspond.</div><button class="btn o sm" style="margin-top:10px" onclick="clearF()">Effacer les filtres</button></div>`;
+ const head=`<div class="row sm d" style="margin-bottom:8px"><span>${a.length} cartes</span><span class="sp"></span><span class="num">${eur(a.reduce((s,c)=>s+c.p,0))}</span></div>`;
+ if(st.view==='list')return head+a.map(c=>line(c)).join('');
+ if(st.view==='binder')return head+`<div class="card"><div class="grid3">${a.slice(0,9).map(c=>`<button onclick="go('card','${c.id}')" class="ph cardimg">${c.n.split(' ')[0]}</button>`).join('')}${Array.from({length:Math.max(0,9-a.length)},()=>'<div class="slot">vide</div>').join('')}</div><div class="row sm d" style="margin-top:10px"><button class="btn o sm">${ic('back')}</button><span class="sp" style="text-align:center">Page 1 / ${Math.max(1,Math.ceil(a.length/9))}</span><button class="btn o sm">${ic('chev')}</button></div></div>`;
+ return head+`<div class="grid3">${a.map(c=>thumb(c)).join('')}</div>`;};
+
+/* ÉCRANS */
+const V={};
+/* ===== ACCUEIL v2 : carrousel, prix, recommandations, composition ===== */
+Object.assign(st,{loc:'salon',mf:'Tous',cf:0,comp:'folder',dis:{},al:{},wish:{},fav:null,setf:'Tout',alls:'Toutes',pileOn:false,src:'Tous'});
+const INV=1520,TOTAL=C.reduce((s,c)=>s+c.p,0);
+const DELTA={'24 h':[8.2,.4],'7 j':[59.4,3.2],'30 j':[181.6,10.1],'1 an':[722.5,41.1],'Tout':[TOTAL-INV,(TOTAL-INV)/INV*100]};
+const TOP=()=>{const a=C.slice().sort((x,y)=>y.p-x.p);if(st.fav){const f=a.find(c=>c.id===st.fav);if(f)return [f,...a.filter(c=>c!==f)].slice(0,6)}return a.slice(0,6)};
+const cfInfoHTML=c=>`<div style="font-weight:600;font-size:17px">${c.n}</div><div class="sm d">${c.set} · ${c.no}</div><div class="row" style="justify-content:center;margin-top:6px;gap:8px"><span class="num" style="font-size:26px;font-weight:700">${eur(c.p)}</span><span class="badge s num">${pct(c.ch)} · 7 j</span></div>`;
+window.cfInfo=i=>{const c=TOP()[i];if(!c)return;const a=document.getElementById('cfinfo');if(a)a.innerHTML=cfInfoHTML(c);const d=document.getElementById('cfdots');if(d)[...d.children].forEach((x,j)=>x.style.background=j===i?'var(--fg)':'var(--b2)')};
+window.cfUpdate=el=>{const mid=el.scrollLeft+el.clientWidth/2;let best=0,bd=1e9;[...el.children].forEach((x,i)=>{const cx=x.offsetLeft+x.offsetWidth/2;const d=(cx-mid)/112;const a=Math.min(Math.abs(d),2.2);x.style.transform=`rotateY(${Math.max(-1,Math.min(1,-d))*42}deg) scale(${1-a*.14})`;x.style.opacity=1-Math.min(a,2)*.28;x.style.zIndex=10-Math.round(a);if(Math.abs(cx-mid)<bd){bd=Math.abs(cx-mid);best=i}});if(best!==st.cf||!el.dataset.init){st.cf=best;el.dataset.init=1;cfInfo(best)}};
+window.bindCf=()=>{const el=document.getElementById('cf');if(!el)return;el.addEventListener('scroll',()=>cfUpdate(el),{passive:true});const k=el.children[st.cf];if(k)el.scrollLeft=k.offsetLeft+k.offsetWidth/2-el.clientWidth/2;cfUpdate(el)};
+window.cfTap=i=>{if(i===st.cf){go('card',TOP()[i].id);return}const el=document.getElementById('cf'),k=el&&el.children[i];if(k&&el.scrollTo)el.scrollTo({left:k.offsetLeft+k.offsetWidth/2-el.clientWidth/2,behavior:'smooth'});else{st.cf=i;cfInfo(i)}};
+const RECO=[
+ {id:'alert',i:'bell',t:'Alertes de prix',d:'Sois prévenu dès qu\'une de tes cartes bouge de plus de 5 %.',b:'Créer une alerte',g:"go('alerts')"},
+ {id:'widget',i:'binder',t:'Ta valeur sur l\'écran d\'accueil',d:'Ajoute le widget pour suivre ta collection sans ouvrir l\'app.',b:'Voir les widgets',g:"go('widgets')"},
+ {id:'fav',i:'heart',t:'Choisis ta carte favorite',d:'Elle passe en premier dans ton carrousel.',b:'Choisir',g:"go('favpick')"},
+ {id:'smart',i:'link',t:'Dossier intelligent',d:'Range tes futurs scans automatiquement grâce à des règles.',b:'Créer une règle',g:"go('smartrule','jp')"}
+];
+window.dismiss=id=>{st.dis[id]=1;render()};
+const SHORT={'Évolutions Prismatiques':'Prismat.','Destinées de Paldea':'Paldea','Tempête Argentée':'Tempête','Terra Nova (JP)':'Terra N.','Évolution Céleste':'Céleste'};
+const COMP={
+ folder:{l:'Dossiers',key:c=>c.f,lab:k=>(F.find(f=>f.id===k)||{}).n||k},
+ set:{l:'Sets',key:c=>c.set,lab:k=>k},
+ lang:{l:'Langues',key:c=>c.l,lab:k=>({FR:'Français',EN:'Anglais',JP:'Japonais'})[k]||k},
+ type:{l:'Types',key:c=>c.t.startsWith('Gradée')?'Gradées':c.t==='Scellé'?'Scellés':'Brutes',lab:k=>k}
+};
+const groupBy=m=>{const o=COMP[m],g={};C.forEach(c=>{const k=o.key(c);(g[k]=g[k]||{k,label:o.lab(k),v:0,n:0}).v+=c.p;g[k].n++});return Object.values(g).sort((a,b)=>b.v-a.v).map(x=>({...x,pct:x.v/TOTAL*100}))};
+const cVal=v=>v>=100?Math.round(v).toLocaleString('fr-FR')+' €':eur(v);
+const cPct=v=>v<1?'< 1 %':Math.round(v)+' %';
+window.barGo=(m,k)=>go('breakdown',m+'|'+k);
+const OFFERS=[['Cardmarket','NM','Vendeur pro · 4,9 ★',1.0,'+ envoi 1,50 €'],['Vinted','NM','Particulier · protection acheteur',.93,'+ envoi 4,50 €'],['Leboncoin','NM','Lyon · remise en main propre',.9,'sans frais'],['eBay','EX','Enchère · fin dans 2 j',.8,'+ envoi 3,90 €'],['Vinted','EX','Particulier · protection acheteur',.78,'+ envoi 4,50 €']];
+const listings=c=>{const o=OFFERS.filter(x=>st.src==='Tous'||x[0]===st.src).slice().sort((a,b)=>a[3]-b[3]);return `<div class="sec" style="margin-top:4px"><b>Acheter cette carte</b><span class="sm d">${OFFERS.length} annonces</span></div>
+<div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 6px;padding:0 16px;scrollbar-width:none">${['Tous','Vinted','Leboncoin','Cardmarket','eBay'].map(k=>`<button class="chip ${st.src===k?'on':''}" onclick="set('src','${k}')">${k}</button>`).join('')}</div>
+<div class="card" style="padding:4px 14px">${o.map(x=>`<button class="li"><div class="ph" style="width:56px;height:34px;padding:0;font-size:10px">${x[0]}</div><div class="sp"><div class="row" style="gap:6px"><span>${x[1]}</span>${x[3]<.95?`<span class="badge s">−${Math.round((1-x[3])*100)} %</span>`:''}</div><div class="sm d">${x[2]}</div></div><div style="text-align:right"><div class="num" style="font-weight:600">${eur(Math.round(c.p*x[3]*100)/100)}</div><div class="sm d">${x[4]}</div></div>${ic('chev')}</button>`).join('')}</div>
+<div class="note" style="text-align:left;margin:6px 0 14px">Tu achètes sur la plateforme de l'annonce. On ne fait que te l'afficher, avec l'écart par rapport au prix du marché.</div>`};
+const compChart=()=>{const g=groupBy(st.comp),mx=g[0].v;return `<div class="seg" style="margin-bottom:10px">${Object.entries(COMP).map(([k,o])=>`<button class="${st.comp===k?'on':''}" onclick="set('comp','${k}')">${o.l}</button>`).join('')}</div>
+<div class="stack" style="gap:8px">${g.map((x,i)=>{const cs=C.filter(c=>COMP[st.comp].key(c)===x.k).sort((a,b)=>b.p-a.p).slice(0,3);return `<button class="card" style="text-align:left;padding:12px" onclick="barGo('${st.comp}','${x.k}')" aria-label="${x.label}"><div class="row"><div style="display:flex;width:${22+(cs.length-1)*12}px;flex:none">${cs.map((c,j)=>`<div class="ph" style="width:24px;height:34px;padding:0;margin-left:${j?-12:0}px;transform:rotate(${(j-1)*7}deg);z-index:${j}"></div>`).join('')}</div><div class="sp"><div style="font-weight:600">${x.label}</div><div class="sm d">${x.n} carte${x.n>1?'s':''}</div></div><div style="text-align:right"><div class="num" style="font-weight:600">${cVal(x.v)}</div><div class="sm d num">${cPct(x.pct)}</div></div>${ic('chev')}</div><div class="bar" style="margin-top:10px"><i style="width:${Math.max(3,x.v/mx*100)}%;${i===0?'background:var(--fg)':''}"></i></div></button>`}).join('')}</div><div class="note">Touche une ligne pour ouvrir le détail</div>`};
+V.home=()=>{const [dv,dp]=DELTA[st.range];const t=TOP();const recos=RECO.filter(r=>!st.dis[r.id]&&!(r.id==='fav'&&st.fav));
+return `<div class="row" style="padding:4px 16px 0"><div class="sp"><div class="lbl">Vendredi 27 novembre</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">Salut Louis</div></div><button class="ib" aria-label="Notifications">${ic('bell')}</button><button class="ib" onclick="go('profile')" aria-label="Ouvrir mon profil" style="border-color:var(--b2);color:var(--fg)">${ic('user')}</button></div>
+<div id="cf" class="cf">${t.map((c,i)=>`<button class="cfi" onclick="cfTap(${i})" aria-label="${c.n}"><div class="ph cardimg">${c.n}<br>${eur(c.p)}</div></button>`).join('')}</div>
+<div class="row" id="cfdots" style="justify-content:center;gap:5px;margin:2px 0 10px">${t.map((_,i)=>`<i style="width:6px;height:6px;border-radius:9px;background:${i===st.cf?'var(--fg)':'var(--b2)'}"></i>`).join('')}</div>
+<div id="cfinfo" style="text-align:center;padding:0 16px">${cfInfoHTML(t[st.cf]||t[0])}</div>
+<div class="pad">
+ <div class="card" style="margin-top:16px">
+  <div class="lbl">Valeur de ta collection</div>
+  <div class="row" style="align-items:baseline;margin:4px 0 2px"><div style="font-size:30px;font-weight:700;letter-spacing:-.02em" class="num">${eur(TOTAL)}</div></div>
+  <div class="row"><span class="badge s num">${ic('up')} ${dv>=0?'+':''}${eur(dv)} · ${pct(dp)}</span><span class="sm d">sur ${st.range}</span></div>
+  <div style="margin:10px 0 8px">${chart(70)}</div>
+  <div class="seg">${['24 h','7 j','30 j','1 an','Tout'].map(r=>`<button class="${st.range===r?'on':''}" onclick="set('range','${r}')">${r}</button>`).join('')}</div>
+  <div class="row sm" style="margin-top:12px"><span class="d">Investi</span><span class="num">${eur(INV)}</span><span class="sp"></span><span class="d">Plus-value</span><span class="num">+${eur(TOTAL-INV)}</span></div>
+ </div>
+ ${recos.length?`<div class="sec"><b>À essayer</b><span class="sm d">${recos.length} idée${recos.length>1?'s':''}</span></div>
+ <div class="hs">${recos.map(r=>`<div class="card" style="width:292px;display:flex;flex-direction:column;gap:10px"><div class="row"><div class="ib">${ic(r.i)}</div><span class="sp"></span><button class="ib" style="border:0" onclick="dismiss('${r.id}')" aria-label="Masquer">${ic('x')}</button></div><div><div style="font-weight:600">${r.t}</div><div class="sm m">${r.d}</div></div><button class="btn o sm" style="align-self:flex-start" onclick="${r.g}">${r.b}</button></div>`).join('')}</div>`:''}
+ <div class="sec"><b>Ce qui bouge chez toi</b><button onclick="jump('collection',null,'cards');st.sort='ch';render()">Tout voir</button></div>
+ <div class="hs">${C.slice().sort((a,b)=>Math.abs(b.ch)-Math.abs(a.ch)).slice(0,5).map(c=>`<div style="width:112px">${thumb(c)}</div>`).join('')}</div>
+ <div class="sec"><b>Mes collections</b><button onclick="tab('collection')">Tout voir</button></div>
+ <div class="card" style="padding:4px 14px">${F.slice(0,3).map(f=>{const a=cardsFor0(f.id);const v=a.reduce((s,c)=>s+c.p,0);return `<button class="li" onclick="go('folder','${f.id}')"><div class="ph" style="width:40px;height:54px">${f.smart?'Auto':'Album'}</div><div class="sp"><div>${f.n}</div><div class="sm d">${a.length} cartes · ${cPct(v/TOTAL*100)} de la valeur</div></div><div class="num">${cVal(v)}</div>${ic('chev')}</button>`}).join('')}</div>
+ ${C.some(c=>st.wish[c.id])?`<div class="sec"><b>Ma wishlist</b><button onclick="go('likes')">Tout voir</button></div><div class="hs">${C.filter(c=>st.wish[c.id]).map(c=>`<div style="width:112px">${thumb(c)}</div>`).join('')}</div>`:''}
+ <div class="sec"><b>Composition de ta valeur</b></div>
+ ${compChart()}
+ <div class="sec"><b>Cette semaine</b></div>
+ <div class="stack">
+  <button class="card row" style="text-align:left" onclick="go('card','c3')"><div class="ph" style="width:48px;height:66px">Carte</div><div class="sp"><div class="lbl">Carte du jour</div><div style="font-weight:600">Pikachu · Évolutions Prismatiques</div><div class="sm d">+12,4 % en 7 jours : pourquoi elle monte</div></div>${ic('chev')}</button>
+  <button class="card row" style="text-align:left" onclick="go('weekbinder')"><div class="grid3" style="width:66px;gap:2px">${Array.from({length:9},()=>'<div class="ph" style="aspect-ratio:63/88;padding:0;border-radius:2px"></div>').join('')}</div><div class="sp"><div class="lbl">Classeur de la semaine</div><div style="font-weight:600">9 cartes sur le thème « Nuit »</div><div class="sm d">Combien en as-tu ?</div></div>${ic('chev')}</button>
+  <button class="card row" style="text-align:left" onclick="jump('set','151')"><div class="ib">${ic('binder')}</div><div class="sp"><div style="font-weight:600">Plus que 23 cartes pour finir 151</div><div class="bar" style="margin-top:6px"><i style="width:86%"></i></div></div>${ic('chev')}</button>
+ </div>
+</div>`};
+
+V.search=()=>`${st.stack.length?hdr('Recherche'):big('Recherche')}<div class="pad"><div class="input" style="margin-bottom:12px">${ic('search')}<input placeholder="Carte, set, Pokémon, illustrateur…" autofocus></div>
+<div class="lbl" style="margin-bottom:8px">Récents</div><div class="chips" style="margin-bottom:16px">${['Dracaufeu','151','Mentali','Terra Nova'].map(x=>`<span class="chip">${x}</span>`).join('')}</div>
+<div class="lbl">Résultats</div>${C.slice(0,6).map(c=>line(c)).join('')}</div>`;
+
+V.breakdown=()=>{const [m,k]=String(st.arg||'folder|main').split('|');const o=COMP[m]||COMP.folder;const a=C.filter(c=>o.key(c)===k).sort((x,y)=>y.p-x.p);const v=a.reduce((s,c)=>s+c.p,0)||1;const wc=a.reduce((s,c)=>s+c.p*c.ch,0)/v;
+const rar={};a.forEach(c=>rar[c.r]=(rar[c.r]||0)+c.p);const rr=Object.entries(rar).sort((x,y)=>y[1]-x[1]);
+const open=m==='folder'&&F.find(f=>f.id===k)?`<button class="btn o" onclick="go('folder','${k}')">Ouvrir le dossier</button>`:m==='set'&&S.find(x=>x.n===k)?`<button class="btn o" onclick="go('set','${k}')">Ouvrir le set en classeur</button>`:'';
+return `${hdr(o.lab(k))}<div class="pad stack">
+<div class="card"><div class="lbl">${o.l.replace(/s$/,'')} · part de ta valeur</div><div class="row" style="align-items:baseline;margin:4px 0"><div style="font-size:30px;font-weight:700" class="num">${eur(v)}</div><span class="sp"></span><span style="font-size:20px;font-weight:600" class="num">${cPct(v/TOTAL*100)}</span></div><div class="bar" style="margin:8px 0 10px"><i style="width:${Math.max(2,v/TOTAL*100)}%"></i></div><div class="row"><span class="badge s num">${pct(Math.round(wc*10)/10)} · 7 j</span><span class="sm d">${a.length} cartes</span></div></div>
+<div class="card"><div class="lbl" style="margin-bottom:10px">Par rareté</div>${rr.map(([r,x])=>`<div class="row sm" style="margin-bottom:8px"><span style="width:76px">${r}</span><div class="bar sp"><i style="width:${x/v*100}%"></i></div><span class="num" style="width:64px;text-align:right">${cVal(x)}</span></div>`).join('')}</div>
+<div><div class="sec" style="margin-top:4px"><b>Cartes</b><span class="sm d">par valeur</span></div>${a.map(c=>line(c)).join('')}</div>${open}</div>`};
+V.alerts=()=>`${hdr('Alertes de prix')}<div class="pad stack"><p class="m sm">Reçois une notification quand une carte franchit un seuil.</p>${TOP().map(c=>`<div class="card row"><div class="ph" style="width:40px;height:56px">·</div><div class="sp"><div>${c.n}</div><div class="sm d num">Prix actuel ${eur(c.p)}</div></div><button class="chip">± 5 %</button><button class="sw ${st.al[c.id]?'on':''}" onclick="st.al['${c.id}']=!st.al['${c.id}'];render()" aria-label="Activer"></button></div>`).join('')}<button class="btn p">${ic('plus')} Ajouter une alerte</button></div>`;
+
+V.weekbinder=()=>`${hdr('Classeur de la semaine')}<div class="pad"><p class="m sm" style="margin-bottom:12px">Une sélection de 9 cartes autour d'un thème, renouvelée chaque lundi.</p><div class="card"><div class="grid3">${C.slice(0,9).map((c,i)=>`<button class="ph cardimg" onclick="go('card','${c.id}')">${i%3===0?'✓ possédée':c.n.split(' ')[0]}</button>`).join('')}</div></div><div class="row" style="margin-top:12px"><span class="m">Tu en as 3 sur 9</span><span class="sp"></span><button class="btn o sm">Ajouter les 6 à la wishlist</button></div></div>`;
+
+V.collection=()=>`${big('Collection',`<button class="ib" onclick="openSheet('newfolder')" aria-label="Nouveau">${ic('plus')}</button>`)}
+<div class="pad">
+ <div class="row sm" style="margin-bottom:12px"><span class="m">1 284 cartes</span><span class="d">·</span><span class="num m">2 481,60 €</span></div>
+ <div class="seg" style="margin-bottom:14px">${[['folders','Dossiers'],['cards','Cartes'],['sets','Collections'],['packs','Boosters']].map(([k,t])=>`<button class="${st.seg===k?'on':''}" onclick="set('seg','${k}')">${t}</button>`).join('')}</div>
+ ${st.seg==='folders'?folders():st.seg==='cards'?toolbar()+cardsView(cardsFor()):st.seg==='sets'?sets():packs()}
+</div>`;
+const folderTile=f=>{const a=cardsFor0(f.id).sort((x,y)=>y.p-x.p);return `<button class="fold" onclick="go('folder','${f.id}')"><div class="fbox"><div class="fcards">${a.slice(0,3).map(()=>'<div class="ph cardimg"></div>').join('')||'<div class="ph cardimg"></div><div class="ph cardimg"></div>'}</div><div class="ffront"><div class="sticker">${ic(f.smart?'link':'folder')}</div></div></div><div style="margin-top:8px;font-weight:600">${f.n} <span class="d" style="font-weight:400">${a.length}</span></div><div class="sm d num">${f.smart?'Intelligent · ':''}${eur(fval(f.id))}</div></button>`};
+const folders=()=>`<div class="grid2" style="row-gap:18px">${F.map(folderTile).join('')}<button class="fold" onclick="openSheet('newfolder')"><div class="fbox"><div class="ffront" style="border-style:dashed;height:100px"><div class="sticker" style="background:var(--muted);color:var(--m)">${ic('plus')}</div></div></div><div style="margin-top:8px;font-weight:600" class="m">Nouveau dossier</div></button></div>
+<div class="stack" style="margin-top:16px"><button class="btn o" onclick="go('smartrule')">${ic('link')} Dossier intelligent</button>
+<button class="card row" style="text-align:left" onclick="go('likes')"><div class="ib">${ic('heart')}</div><div class="sp"><div style="font-weight:600">Wishlist et cartes aimées</div><div class="sm d">Ce que tu veux revoir ou acheter</div></div>${ic('chev')}</button></div>`;
+const sets=()=>{const best=S.slice().sort((a,b)=>b.o/b.t-a.o/a.t)[0];const own=C.filter(c=>c.set===best.n).slice(0,4);
+return `<button class="card" style="width:100%;text-align:left" onclick="go('set','${best.n}')"><div class="lbl">Ta collection la plus avancée</div>
+<div style="position:relative;height:118px;margin:10px 0 6px">${own.map((c,i)=>`<div class="ph cardimg" style="position:absolute;left:calc(50% - 38px + ${(i-1.5)*40}px);top:${Math.abs(i-1.5)*4}px;width:76px;transform:rotate(${(i-1.5)*8}deg);z-index:${i<2?i:3-i};background:#2c2c31;border-color:var(--m)">${c.n.split(' ')[0]}</div>`).join('')}</div>
+<div class="row"><div class="sp"><div style="font-weight:600;font-size:16px">${best.n}</div><div class="sm d">${best.o} / ${best.t} cartes · ${Math.round(best.o/best.t*100)} %</div></div>${ic('chev')}</div><div class="bar" style="margin-top:8px"><i style="width:${best.o/best.t*100}%"></i></div></button>
+<button class="btn o" style="margin:12px 0" onclick="go('allsets')">${ic('binder')} Toutes les collections Pokémon</button>
+<div class="lbl" style="margin-bottom:4px">Mes collections</div>${S.map(x=>`<button class="li" onclick="go('set','${x.n}')"><div class="ph" style="width:40px;height:30px;padding:0"></div><div class="sp"><div>${x.n}</div><div class="bar" style="margin-top:6px"><i style="width:${x.o/x.t*100}%"></i></div></div><div class="sm m num" style="width:70px;text-align:right">${x.o}/${x.t}</div></button>`).join('')}`};
+const packs=()=>`<p class="sm m" style="margin-bottom:10px">Note ce que tu ouvres : l'app calcule si tes boosters ont été rentables.</p><div class="card" style="margin-bottom:12px"><div class="row"><div class="sp"><div class="lbl">Ouverts ce mois</div><div style="font-size:22px;font-weight:700">14 boosters</div></div><div style="text-align:right"><div class="lbl">Payé / tiré</div><div class="num">84 € / 113 €</div></div></div></div>
+${['Booster Évolutions Prismatiques','Booster 151','Booster Destinées de Paldea','ETB Évolutions Prismatiques'].map((n,i)=>`<div class="li"><div class="ib">${ic('pack')}</div><div class="sp"><div>${n}</div><div class="sm d">Valeur moyenne tirée : ${eur([8.1,9.4,5.2,62][i])}</div></div><div class="row" style="gap:6px"><button class="step">${ic('minus')}</button><span class="num" style="width:18px;text-align:center">${[6,4,3,1][i]}</span><button class="step">${ic('plus')}</button></div></div>`).join('')}
+<button class="btn p" style="margin-top:12px" onclick="st.mode='Carte';st.pileOn=true;tab('scan')">${ic('scan')} Mode ouverture de booster</button>`;
+
+V.folder=()=>{const f=F.find(x=>x.id===st.arg)||F[0];const a=cardsFor(f.id);return `${hdr(f.n,`<button class="ib" onclick="openSheet('foldermenu')" aria-label="Options">${ic('more')}</button>`)}
+<div class="pad"><div class="card" style="margin-bottom:12px"><div class="lbl">Valeur du dossier</div><div class="row" style="align-items:baseline"><div style="font-size:26px;font-weight:700" class="num">${eur(fval(f.id))}</div><span class="sp"></span><span class="badge s">${pct(3.9)} · 7 j</span></div>
+${f.smart?`<div class="row sm" style="margin-top:10px;border-top:1px solid var(--b);padding-top:10px">${ic('link')}<span class="m sp">Règle : ${f.rule}. Les nouveaux scans qui correspondent arrivent ici tout seuls.</span><button class="btn o sm" onclick="go('smartrule','${f.id}')">Modifier</button></div>`:''}</div>
+<div class="lbl" style="margin-bottom:8px">Les plus chères</div><div class="hs" style="margin-bottom:14px">${cardsFor0(f.id).sort((x,y)=>y.p-x.p).slice(0,4).map(c=>`<div style="width:96px">${thumb(c)}</div>`).join('')}</div>
+${toolbar()}${cardsView(a)}</div>`};
+
+V.smartrule=()=>`${hdr('Dossier intelligent')}<div class="pad stack">
+<div class="row" style="justify-content:center;margin:4px 0"><div class="ph cardimg" style="width:52px;transform:rotate(-8deg)"></div><div class="ib" style="margin:0 -8px;z-index:2;background:var(--bg);color:var(--fg)">${ic('link')}</div><div class="ph cardimg" style="width:52px;transform:rotate(8deg)"></div></div>
+<div class="input"><input value="${st.arg==='jp'?'Japonaises':'Nouveau dossier'}"></div>
+<button class="btn o" style="border-radius:999px;height:40px"><span style="width:8px;height:8px;border-radius:9px;background:var(--m)"></span> Partir d'un modèle</button>
+<div class="row"><span class="sp"></span><span class="sm d">Correspond à</span><button class="chip">Toutes ${ic('cd')}</button></div>
+<div>${[['Langue','Égale','JP'],['Valeur','Au moins','10 €'],['Set','Est l\'un de','Terra Nova, 151']].map((r,i)=>`${i?`<div style="display:flex;flex-direction:column;align-items:center;padding:2px 0"><i style="width:1px;height:12px;background:var(--b2)"></i><span class="badge">et</span><i style="width:1px;height:12px;background:var(--b2)"></i></div>`:''}<div class="card" style="padding:10px 12px"><div class="row"><span class="m row" style="gap:2px">${r[0]} ${ic('cd')}</span><span class="m row" style="gap:2px">${r[1]} ${ic('cd')}</span><span class="sp"></span><button class="ib" style="border:0;width:28px;height:28px" aria-label="Supprimer">${ic('x')}</button></div><div class="input" style="margin-top:10px;background:var(--muted)"><input value="${r[2]}"></div></div>`).join('')}</div>
+<button class="btn o sm" style="align-self:flex-start">${ic('plus')} Ajouter une règle</button>
+<div class="card row"><div class="sp"><div style="font-weight:500">Classer les nouveaux scans automatiquement</div><div class="sm d">Sinon, on te demande à chaque scan</div></div><div class="sw on"></div></div>
+<div class="card row"><div class="sp"><div class="lbl">Aperçu</div><div>12 cartes correspondent · 214,60 €</div></div>${ic('chev')}</div>
+<button class="btn p" onclick="back()">Enregistrer</button></div>`;
+
+V.set=()=>{const s=ALLS.find(x=>x.n===st.arg)||S[0];const f=st.setf;const rows=Array.from({length:24},(_,i)=>({i,own:((i*13+3)%100)<s.o/s.t*100}));const show=rows.filter(r=>f==='Tout'||(f==='Possédées'?r.own:!r.own));
+return `${hdr(s.n)}<div class="pad">
+<div class="card" style="margin-bottom:12px"><div class="row"><div class="sp"><div class="lbl">Complétion</div><div style="font-size:22px;font-weight:700">${s.o} / ${s.t}</div></div><div class="num m">${Math.round(s.o/s.t*100)} %</div></div><div class="bar" style="margin-top:8px"><i style="width:${s.o/s.t*100}%"></i></div><div class="sm d" style="margin-top:8px">Il te faudrait environ ${Math.round((s.t-s.o)*13.8)} € pour le finir</div></div>
+<div class="seg" style="margin-bottom:8px">${['Tout','Possédées','Manquantes'].map(k=>`<button class="${f===k?'on':''}" onclick="set('setf','${k}')">${k}</button>`).join('')}</div>
+<div class="sm d" style="margin-bottom:10px">Colorées : tu les as · grisées : il te manque</div>
+<div class="grid3">${show.map(r=>`<button class="ph cardimg ${r.own?'own':'miss'}" onclick="go('card','c${(r.i%12)+1}')">#${String(r.i+1).padStart(3,'0')}</button>`).join('')}</div>
+<div class="note">24 premières cartes sur ${s.t} · le reste se charge en scrollant</div>
+<button class="btn o" style="margin-top:12px">${ic('heart')} Ajouter les ${s.t-s.o} manquantes à la wishlist</button></div>`};
+V.allsets=()=>{const l=ALLS.filter(x=>st.alls==='Toutes'||(st.alls==='Commencées'?x.o>0:x.o===0));return `${hdr('Toutes les collections')}<div class="pad"><div class="input" style="margin-bottom:10px">${ic('search')}<input placeholder="Chercher un set"></div>
+<div class="seg" style="margin-bottom:12px">${['Toutes','Commencées','À découvrir'].map(k=>`<button class="${st.alls===k?'on':''}" onclick="set('alls','${k}')">${k}</button>`).join('')}</div>
+<div class="grid2">${l.map(x=>`<button class="card" style="text-align:left;padding:10px;${x.o?'':'opacity:.5'}" onclick="go('set','${x.n}')"><div class="ph" style="height:64px;margin-bottom:8px">Logo du set</div><div style="font-weight:600;font-size:13px">${x.n}</div><div class="bar" style="margin:6px 0"><i style="width:${x.o/x.t*100}%"></i></div><div class="sm d num">${x.o} / ${x.t}</div></button>`).join('')}</div></div>`};
+V.favpick=()=>`${hdr('Carte favorite')}<div class="pad"><p class="m sm" style="margin-bottom:8px">Choisis une carte de ta collection. Elle passe en premier dans le carrousel de l'accueil.</p>${C.map(c=>`<button class="li" onclick="st.fav='${c.id}';st.cf=0;back()"><div class="ph cardimg">·</div><div class="sp"><div>${c.n}</div><div class="sm d">${c.set}</div></div>${st.fav===c.id?ic('check'):''}</button>`).join('')}</div>`;
+window.wish=id=>{st.wish[id]=!st.wish[id];render()};
+
+V.likes=()=>`${hdr('Wishlist')}<div class="pad">${C.some(c=>st.wish[c.id])?C.filter(c=>st.wish[c.id]).map(c=>line(c,'Alerte à '+eur(Math.round(c.p*0.9)))).join(''):`<div class="card" style="text-align:center;padding:28px"><div class="m">Rien pour l'instant.</div><div class="sm d" style="margin-top:4px">Ajoute une carte avec le bouton Wishlist de sa fiche : elle apparaît ensuite sur l'accueil.</div></div>`}</div>`;
+
+V.scan=()=>`<div class="cam" style="height:100%;display:flex;flex-direction:column">
+<div class="row" style="padding:8px 16px"><button class="ib" aria-label="Flash">${ic('zap')}</button><span class="sp"></span><button class="ib" onclick="go('search')" aria-label="Recherche manuelle">${ic('search')}</button></div>
+<div style="padding:0 16px"><div class="seg">${[['Carte','Scanner'],['Grade Lab','Grade Lab']].map(([m,t])=>`<button class="${st.mode===m?'on':''}" onclick="set('mode','${m}')">${t}</button>`).join('')}</div></div>
+<div style="flex:1;position:relative"><div class="frame"></div><div class="note" style="position:absolute;bottom:14px;left:0;right:0;padding:0 24px">${st.mode==='Grade Lab'?'Photo du recto, à plat, sans reflet : on estime la note':st.pileOn?'Pose les cartes l\'une après l\'autre, ça enchaîne tout seul':'Place la carte dans le cadre (les cartes gradées sont reconnues toutes seules)'}</div></div>
+<div style="padding:12px 16px 16px;border-top:1px solid var(--b)">
+ ${st.mode==='Carte'?`<button class="row" style="width:100%;margin-bottom:10px;text-align:left" onclick="set('pileOn',!st.pileOn)"><div class="sp"><div style="font-weight:500">Mode pile</div><div class="sm d">Scanner plusieurs cartes d'affilée, puis tout voir d'un coup</div></div><span class="sw ${st.pileOn?'on':''}"></span></button>`:''}
+ <div class="row sm" style="margin-bottom:12px"><span class="d">Classer dans</span><button class="chip">${ic('link')} Auto (règles) ${ic('cd')}</button><span class="sp"></span>${st.pileOn&&st.mode==='Carte'?`<span class="badge s">${st.pile} dans la pile</span>`:''}</div>
+ <div class="row"><button class="ph" style="width:44px;height:60px" onclick="go('scanhistory')">Dernier</button><span class="sp"></span><button aria-label="Scanner" onclick="${st.mode==='Grade Lab'?"go('gradelab')":st.pileOn?"st.pile++;render()":"go('scanresult','c1')"}" style="width:72px;height:72px;border-radius:99px;border:4px solid var(--fg);display:grid;place-items:center"><span style="width:56px;height:56px;border-radius:99px;background:var(--fg)"></span></button><span class="sp"></span>${st.pileOn&&st.mode==='Carte'&&st.pile?`<button class="btn p sm" onclick="go('pilereview')">Terminer</button>`:'<span style="width:44px"></span>'}</div>
+</div></div>`;
+
+V.scanresult=()=>{const c=C.find(x=>x.id===st.arg)||C[0];return `${hdr('Carte trouvée')}<div class="pad" style="text-align:center">
+<div class="ph cardimg pop" style="width:180px;margin:6px auto 14px">Animation de révélation<br>(reflet holo + effet selon rareté)</div>
+<div style="font-size:20px;font-weight:700">${c.n}</div><div class="sm d">${c.set} · ${c.no} · ${c.r}</div>
+<div style="font-size:28px;font-weight:700;margin-top:8px" class="num">${eur(c.p)}</div>
+<div class="badge s" style="margin-top:6px">+${eur(c.p)} ajoutés à ta collection</div>
+<div class="card stack" style="text-align:left;margin-top:16px;gap:10px">
+ <div class="row"><span class="m sp">Langue</span><div class="seg" style="width:150px"><button class="on">FR</button><button>EN</button><button>JP</button></div></div>
+ <div class="row"><span class="m sp">État</span><button class="chip">Near Mint ${ic('cd')}</button></div>
+ <div class="row"><span class="m sp">Quantité</span><button class="step">${ic('minus')}</button><span class="num" style="width:18px;text-align:center">1</span><button class="step">${ic('plus')}</button></div>
+ <div class="row"><span class="m sp">Dossier</span><button class="chip">${ic('link')} Grails (règle) ${ic('cd')}</button></div>
+ <div class="row"><span class="m sp">Prix d'achat</span><div class="input" style="max-width:120px;height:34px"><input placeholder="optionnel"></div></div>
+</div>
+<div class="grid2" style="margin-top:14px"><button class="btn o" onclick="back()">Scanner la suivante</button><button class="btn p" onclick="go('card','${c.id}')">Voir la fiche</button></div>
+<button class="btn g sm" style="margin-top:8px">Pas la bonne carte ? 3 autres correspondances</button></div>`};
+
+V.pilereview=()=>`${hdr('Pile scannée')}<div class="pad"><div class="card row" style="margin-bottom:12px"><div class="sp"><div class="lbl">${Math.max(st.pile,3)} cartes</div><div style="font-size:22px;font-weight:700" class="num">+${eur(81.4)}</div></div><span class="badge">1 à vérifier</span></div>${C.slice(5,9).map(c=>line(c,c.id==='c8'?'À vérifier':'')).join('')}<button class="btn p" style="margin-top:12px" onclick="st.pile=0;tab('collection')">Tout ajouter</button></div>`;
+V.scanhistory=()=>`${hdr('Derniers scans')}<div class="pad">${C.slice(0,6).map(c=>line(c,'il y a '+(c.a+1)+' min')).join('')}</div>`;
+
+V.gradelab=()=>`${hdr('Grade Lab')}<div class="pad">
+<div class="row" style="gap:8px;margin-bottom:12px"><span class="badge s">${ic('check')} Recto</span><span class="badge s">${ic('check')} Verso</span><span class="sp"></span><span class="sm d">Dracaufeu ex · 151</span></div>
+<div class="ph" style="height:150px;margin-bottom:12px">Animation : la carte entre dans un slab, un laser la balaie, les notes tombent une à une</div>
+<div class="card" style="text-align:center;margin-bottom:12px"><div class="lbl">Note estimée</div><div style="font-size:34px;font-weight:700">PSA 8 – 9</div><div class="sm d">Confiance moyenne · estimation, pas une note officielle</div></div>
+<div class="card stack" style="gap:10px;margin-bottom:12px">${[['Centrage','55/45 · 60/40',70],['Coins','1 coin légèrement blanchi',78],['Bords','Propres',90],['Surface','Micro-rayure au verso',72]].map(([a,b,v])=>`<div><div class="row sm"><span>${a}</span><span class="sp d">${b}</span><span class="num">${(v/10).toFixed(1)}</span></div><div class="bar" style="margin-top:4px"><i style="width:${v}%"></i></div></div>`).join('')}</div>
+<div class="card"><div class="lbl">Verdict</div><div style="font-size:20px;font-weight:700;margin:2px 0 10px">Garder brute</div>
+${[['Valeur brute (NM)','412,50 €'],['Valeur attendue gradée','448,00 €'],['Frais de grading + envoi','− 62,00 €'],['Gain attendu','− 26,50 €']].map(([a,b],i)=>`<div class="row sm" style="padding:5px 0;${i===3?'border-top:1px solid var(--b);font-weight:600':''}"><span class="sp ${i<3?'m':''}">${a}</span><span class="num">${b}</span></div>`).join('')}
+<button class="btn o sm" style="margin-top:8px;width:100%">Voir le détail du calcul</button></div>
+<div class="grid2" style="margin-top:12px"><button class="btn o">${ic('share')} Partager</button><button class="btn p" onclick="go('card','c1')">Enregistrer sur la fiche</button></div></div>`;
+
+V.market=()=>`${big('Marché')}<div class="pad">
+<div class="input" style="margin-bottom:14px" onclick="go('search')">${ic('search')}<input placeholder="Chercher n'importe quelle carte"></div>
+<button class="card" style="width:100%;text-align:left" onclick="go('card','c3')"><div class="row"><div class="ph" style="width:56px;height:78px">Carte</div><div class="sp"><div class="lbl">Carte du jour</div><div style="font-weight:600">Pikachu · Évolutions Prismatiques</div><div class="row sm"><span class="num">289,00 €</span><span class="d">${pct(12.4)} · 1 mois</span></div></div></div><div style="margin-top:10px">${chart(70)}</div><div class="sm m">Pourquoi : réimpression annoncée annulée, ventes en hausse depuis 10 jours.</div></button>
+<div class="sec"><b>Les plus gros mouvements</b></div>
+<div class="seg" style="margin-bottom:6px">${['Hausses','Baisses'].map(k=>`<button class="${st.mkt===k?'on':''}" onclick="set('mkt','${k}')">${k}</button>`).join('')}</div>
+${C.slice().sort((a,b)=>st.mkt==='Hausses'?b.ch-a.ch:a.ch-b.ch).slice(0,4).map(c=>line(c)).join('')}
+<div class="sec"><b>Bonnes affaires</b><button>Tout voir</button></div>
+<p class="sm d" style="margin:-6px 0 6px">Cartes recherchées sous leur plus haut récent</p>
+${C.slice(3,6).map((c,i)=>line(c,'−'+[22,17,12][i]+' % vs plus haut 90 j')).join('')}
+<div class="sec"><b>Cartes surveillées</b><button onclick="go('likes')">Gérer</button></div>
+${C.slice(0,2).map(c=>line(c,'Alerte à '+eur(Math.round(c.p*1.1)))).join('')}
+<div class="sec"><b>Annonces sur ta wishlist</b><button onclick="go('likes')">Gérer</button></div>
+<p class="sm d" style="margin:-6px 0 6px">Les moins chères trouvées sur Vinted, Leboncoin, Cardmarket, eBay</p>
+${(C.some(c=>st.wish[c.id])?C.filter(c=>st.wish[c.id]):C.slice(3,5)).map(c=>line(c,'dès '+eur(Math.round(c.p*.78*100)/100)+' · Vinted')).join('')}
+<div class="sec"><b>Outils</b></div>
+<button class="card row" style="width:100%;text-align:left" onclick="go('trade')"><div class="ib">${ic('swap')}</div><div class="sp"><div style="font-weight:600">Calculateur d'échange</div><div class="sm d">Qui gagne l'échange ?</div></div>${ic('chev')}</button>
+</div>`;
+
+V.trade=()=>{const sum=a=>a.reduce((s,id)=>s+C.find(c=>c.id===id).p,0),g=sum(st.give),r=sum(st.get),d=r-g;
+const side=(t,k,a)=>`<div class="card" style="padding:12px"><div class="row" style="margin-bottom:6px"><b class="sp">${t}</b><span class="num">${eur(sum(a))}</span></div>${a.map(id=>{const c=C.find(x=>x.id===id);return `<div class="row sm" style="padding:6px 0;border-bottom:1px solid var(--b)"><span class="sp">${c.n}</span><span class="num m">${eur(c.p)}</span><button onclick="st.${k}.splice(st.${k}.indexOf('${id}'),1);render()" aria-label="Retirer">${ic('x')}</button></div>`}).join('')}<button class="btn o sm" style="width:100%;margin-top:8px" onclick="st.${k}.push(['c5','c7','c12','c8'][st.${k}.length%4]);render()">${ic('plus')} Ajouter une carte</button></div>`;
+return `${hdr('Calculateur d\'échange',`<button class="ib" aria-label="Réinitialiser" onclick="st.give=[];st.get=[];render()">${ic('trash')}</button>`)}<div class="pad stack">${side('Tu donnes','give',st.give)}${side('Tu reçois','get',st.get)}
+<div class="card" style="text-align:center"><div class="lbl">Verdict</div><div style="font-size:22px;font-weight:700">${!st.give.length||!st.get.length?'Ajoute des cartes des deux côtés':Math.abs(d)<=5?'Échange équilibré':d>0?'En ta faveur':'En sa faveur'}</div>${st.give.length&&st.get.length?`<div class="num m">Écart : ${eur(Math.abs(d))}</div>`:''}<div class="sm d" style="margin-top:6px">Équilibré si l'écart reste sous ±5 € · prix bruts NM</div></div>
+<div class="grid2"><button class="btn o">${ic('gear')} Marge</button><button class="btn p">${ic('share')} Partager</button></div></div>`};
+
+V.card=()=>{const c=C.find(x=>x.id===st.arg)||C[0];return `${hdr('',`<button class="ib" onclick="like('${c.id}')" aria-label="Aimer">${st.like[c.id]?ic('check'):ic('heart')}</button>`)}
+<div class="pad"><div class="ph cardimg" style="width:190px;margin:0 auto 14px">Visuel de la carte<br>(inclinable, reflet)</div>
+<div style="font-size:22px;font-weight:700">${c.n}</div><div class="sm d">${c.set} · ${c.no} · ${c.r} · ${c.l}</div>
+<div class="row" style="align-items:baseline;margin-top:10px"><div style="font-size:28px;font-weight:700" class="num">${eur(c.p)}</div><span class="badge s">${pct(c.ch)} · 7 j</span><span class="sp"></span><button class="ib" aria-label="Alerte">${ic('bell')}</button><button class="ib" aria-label="Partager">${ic('share')}</button></div>
+<div class="seg" style="margin:12px 0">${['NM','EX','GD','PSA 9','PSA 10'].map(k=>`<button class="${st.cond===k?'on':''}" onclick="set('cond','${k}')">${k}</button>`).join('')}</div>
+<div class="card" style="margin-bottom:12px">${chart(90)}<div class="seg" style="margin-top:8px">${['7 j','1 mois','6 mois','1 an'].map((r,i)=>`<button class="${i===1?'on':''}">${r}</button>`).join('')}</div></div>
+<div class="card" style="margin-bottom:12px"><div class="row"><div class="sp"><div class="lbl">Score de potentiel</div><div style="font-size:22px;font-weight:700">72 / 100</div></div>${ic('spark')}</div><div class="bar" style="margin:8px 0"><i style="width:72%"></i></div>${['Tendance 90 j en hausse','Rareté élevée (SIR)','Set encore en boutique'].map(t=>`<div class="sm m">· ${t}</div>`).join('')}<div class="sm d" style="margin-top:6px">Indicateur, pas un conseil d'investissement</div></div>
+${listings(c)}
+<div class="lbl" style="margin-bottom:4px">Ventes récentes</div>${[['21 nov.','NM','405,00 €'],['18 nov.','NM','398,50 €'],['15 nov.','EX','310,00 €']].map(r=>`<div class="row sm" style="padding:7px 0;border-bottom:1px solid var(--b)"><span class="d" style="width:60px">${r[0]}</span><span class="sp">${r[1]}</span><span class="num">${r[2]}</span></div>`).join('')}
+<div class="card row" style="margin-top:12px"><div class="sp"><div class="lbl">Dans ta collection</div><div>2 exemplaires · Grails · achetée 260 €</div></div><span class="badge s">+${eur(152.5)}</span></div>
+<div class="grid2" style="margin-top:12px"><button class="btn o" onclick="wish('${c.id}')">${ic(st.wish[c.id]?'check':'heart')} ${st.wish[c.id]?'Dans la wishlist':'Wishlist'}</button><button class="btn p">${ic('plus')} Ajouter</button></div></div>`};
+
+V.profile=()=>`${hdr('Profil',`<button class="ib" onclick="go('settings')" aria-label="Réglages">${ic('gear')}</button>`)}<div class="pad">
+<div class="row" style="margin-bottom:14px"><div class="ph" style="width:56px;height:56px;border-radius:99px">Avatar</div><div class="sp"><div style="font-weight:600;font-size:16px">Louis</div><div class="sm d">Collectionneur niveau 7 · Pro</div></div></div>
+<div class="grid2" style="margin-bottom:14px">${[['Cartes','1 284'],['Sets finis','3'],['Plus-value','+561,60 €'],['Dépensé ce mois','84,00 €']].map(([a,b])=>`<div class="card"><div class="lbl">${a}</div><div style="font-size:18px;font-weight:700" class="num">${b}</div></div>`).join('')}</div>
+<div class="stack">
+<button class="card row" style="text-align:left" onclick="go('scanmap')"><div class="ib">${ic('pin')}</div><div class="sp"><div style="font-weight:600">Carte de tes scans</div><div class="sm d">Où tu as trouvé chaque carte</div></div>${ic('chev')}</button>
+<button class="card row" style="text-align:left" onclick="go('badges')"><div class="ib">${ic('award')}</div><div class="sp"><div style="font-weight:600">Badges</div><div class="sm d">12 débloqués sur 40</div></div>${ic('chev')}</button>
+<button class="card row" style="text-align:left" onclick="go('recap')"><div class="ib">${ic('spark')}</div><div class="sp"><div style="font-weight:600">Ton récap de novembre</div><div class="sm d">À partager en story</div></div>${ic('chev')}</button>
+<button class="card row" style="text-align:left" onclick="go('widgets')"><div class="ib">${ic('widget')}</div><div class="sp"><div style="font-weight:600">Widgets</div><div class="sm d">Ta valeur sur l'écran d'accueil</div></div>${ic('chev')}</button>
+</div></div>`;
+V.settings=()=>`${hdr('Réglages')}<div class="pad">${[['Devise','EUR'],['Source des prix','Cardmarket'],['Langue des cartes par défaut','FR'],['État par défaut','Near Mint'],['Notifications','Alertes + bilan du dimanche'],['Abonnement','Pro annuel'],['Exporter (CSV)',''],['Rejouer l\'onboarding','']].map(([a,b])=>`<button class="li" ${a.startsWith('Rejouer')?'onclick="jump(\'onboarding\',0)"':a==='Abonnement'?'onclick="go(\'paywall\')"':''}><span class="sp">${a}</span><span class="m sm">${b}</span>${ic('chev')}</button>`).join('')}</div>`;
+const PLACES=[
+ {id:'salon',n:'Salon TCG, Paris',k:'Salon',x:36,y:40,d:'12 oct.',n2:34,cs:['c1','c3','c5','c11','c4','c8']},
+ {id:'boutique',n:'Boutique Pokéshop, Lyon',k:'Boutique',x:66,y:26,d:'2 nov.',n2:8,cs:['c9','c2','c7']},
+ {id:'home',n:'Chez toi',k:'Maison',x:52,y:68,d:'depuis août',n2:1242,cs:['c6','c10','c12','c2']},
+ {id:'vide',n:'Vide-grenier, Annecy',k:'Autre',x:20,y:72,d:'21 sept.',n2:6,cs:['c12','c10']}
+];
+const mapFilters=['Tous','Trouvailles','Salons','Boutiques'];
+window.pickLoc=id=>{st.loc=id;render()};
+const plVal=pl=>pl.cs.reduce((a,id)=>a+C.find(c=>c.id===id).p,0);
+V.scanmap=()=>{const f=st.mf||'Tous';const ls=PLACES.filter(l=>f==='Tous'||(f==='Salons'?l.k==='Salon':f==='Boutiques'?l.k==='Boutique':l.cs.some(id=>C.find(c=>c.id===id).p>100)));const cur=PLACES.find(l=>l.id===st.loc)||PLACES[0];
+return `${hdr('Carte de tes scans')}<div class="pad">
+<div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 10px;padding:0 16px;scrollbar-width:none">${mapFilters.map(k=>`<button class="chip ${f===k?'on':''}" onclick="set('mf','${k}')">${k}</button>`).join('')}</div>
+<div style="position:relative;height:300px;border-radius:14px;border:1px solid var(--b);overflow:hidden;background:#121214">
+ <svg viewBox="0 0 358 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#27272a" fill="none" stroke-width="1.4"><path d="M0 70 L358 40"/><path d="M0 150 L358 170"/><path d="M0 235 L358 215"/><path d="M60 0 L90 300"/><path d="M170 0 L150 300"/><path d="M260 0 L290 300"/></g><path d="M0 110 C90 100 120 190 200 180 S320 120 358 140" stroke="#3f3f46" stroke-width="10" fill="none" opacity=".5"/><g fill="#18181b" stroke="#27272a"><rect x="100" y="80" width="46" height="40"/><rect x="190" y="200" width="60" height="36"/><rect x="300" y="60" width="40" height="50"/><rect x="20" y="170" width="34" height="46"/></g></svg>
+ <button class="ib" style="position:absolute;right:10px;top:10px;background:var(--bg);z-index:3" aria-label="Ma position">${ic('pin')}</button>
+ ${ls.map(l=>`<button onclick="pickLoc('${l.id}')" aria-label="${l.n}" style="position:absolute;left:${l.x}%;top:${l.y}%;transform:translate(-50%,-100%);z-index:${l.id===cur.id?5:2}"><span style="display:grid;place-items:center;min-width:${l.id===cur.id?40:30}px;height:${l.id===cur.id?40:30}px;padding:0 8px;border-radius:99px;font-weight:700;font-size:12px;background:${l.id===cur.id?'var(--fg)':'var(--bg)'};color:${l.id===cur.id?'#09090b':'var(--fg)'};border:2px solid var(--fg)" class="num">${l.n2>999?'1,2k':l.n2}</span></button>`).join('')}
+ <div class="note" style="position:absolute;left:0;right:0;bottom:6px;margin:0">Carte (fond de plan réel dans l'app) · pince pour zoomer</div>
+</div>
+<div class="card" style="margin-top:12px"><div class="row"><div class="ib">${ic('pin')}</div><div class="sp"><div style="font-weight:600">${cur.n}</div><div class="sm d">${cur.n2} cartes scannées · ${cur.d}</div></div><div style="text-align:right"><div class="num" style="font-weight:600">${cVal(plVal(cur)*(cur.n2>50?4:1))}</div><div class="sm d">valeur des cartes</div></div></div>
+<div class="lbl" style="margin:12px 0 8px">Cartes trouvées ici</div><div class="hs">${cur.cs.map(id=>`<div style="width:96px">${thumb(C.find(c=>c.id===id))}</div>`).join('')}</div>
+${cur.id!=='home'?`<button class="btn o sm" style="margin-top:12px" onclick="go('collection')">Voir toutes les cartes de ce lieu</button>`:''}</div>
+<div class="grid3" style="margin-top:12px">${[['Lieux',PLACES.length],['Cartes localisées','1 290'],['Pays','2']].map(([a,b])=>`<div class="card" style="padding:10px"><div class="lbl">${a}</div><div style="font-size:18px;font-weight:700" class="num">${b}</div></div>`).join('')}</div>
+<div class="sec"><b>Tous les lieux</b></div>
+${PLACES.map(l=>`<button class="li" onclick="pickLoc('${l.id}');scrollTo(0,0)"><div class="ib">${ic('pin')}</div><div class="sp"><div>${l.n}</div><div class="sm d">${l.n2} cartes · ${l.d}</div></div>${ic('chev')}</button>`).join('')}
+<div class="card row" style="margin-top:12px"><div class="sp"><div style="font-weight:500">Enregistrer le lieu de chaque scan</div><div class="sm d">Position approximative, modifiable carte par carte. Rien n'est partagé.</div></div><div class="sw on"></div></div></div>`};
+V.badges=()=>`${hdr('Badges')}<div class="pad"><div class="grid3">${['1er set complet','100 € la carte','1 000 cartes','Grade Lab','Chasseur JP','10 boosters','Œil d\'expert','Série 4 semaines','Collection 5 k€'].map((b,i)=>`<div class="card" style="text-align:center;padding:12px 6px;${i>3?'opacity:.45':''}">${ic(i>3?'lock':'award')}<div class="sm" style="margin-top:6px">${b}</div></div>`).join('')}</div></div>`;
+V.recap=()=>`${hdr('Récap de novembre')}<div class="pad"><div class="ph" style="aspect-ratio:9/16;margin-bottom:12px;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:center"><div style="font-size:12px">Format story 9:16</div><div style="font-size:26px;font-weight:700;color:var(--fg)">+76,90 €</div><div>Meilleure carte : Pikachu +12,4 %</div><div>48 cartes scannées · 14 boosters</div></div><button class="btn p">${ic('share')} Partager</button></div>`;
+V.widgets=()=>`${hdr('Widgets')}<div class="pad stack">${[['Petit','Valeur + variation 7 j'],['Moyen','Ta carte star et son prix'],['Moyen','Top mover de la semaine'],['Grand','Progression d\'un set'],['Écran verrouillé','Valeur totale']].map(([a,b])=>`<div class="card row"><div class="ph" style="width:${a==='Grand'?90:56}px;height:56px">${a}</div><div class="sp"><div style="font-weight:600">${a}</div><div class="sm d">${b}</div></div></div>`).join('')}<div class="card sm m">Appui long sur l'écran d'accueil → bouton + → cherche l'app → choisis la taille.</div></div>`;
+
+/* ONBOARDING */
+const OB=[
+ {k:'splash',t:'Ta collection vaut plus que tu ne crois.',body:`<div class="ph" style="height:330px">Animation : une carte se retourne pendant qu'un compteur de valeur monte</div>`,cta:'Commencer',alt:'J\'ai déjà un compte'},
+ {k:'info',t:'Scanne. Suis ta valeur. Sache quoi grader.',list:['Scan instantané, FR, EN et JP','Ta collection comme un compte en banque','Le Grade Lab te dit si ça vaut le coup']},
+ {k:'name',t:'Comment tu t\'appelles ?',input:'Ton prénom'},
+ {k:'one',t:'Tu collectionnes depuis quand ?',o:['Moins d\'un an','1 à 3 ans','Plus de 3 ans','Je reprends après une pause']},
+ {k:'one',t:'Tu as combien de cartes, à peu près ?',o:['Moins de 100','100 à 500','500 à 2 000','Plus de 2 000']},
+ {k:'multi',t:'Tu collectionnes quoi ?',sub:'Plusieurs choix possibles',o:['Cartes françaises','Cartes japonaises','Cartes anglaises','Scellé (boosters, displays, ETB)','Cartes gradées']},
+ {k:'one',t:'Ton objectif principal ?',o:['Compléter des sets','Connaître la valeur de ma collection','Faire grossir ma collection','Revendre au bon moment']},
+ {k:'one',t:'Tu suis ta collection comment aujourd\'hui ?',o:['Je ne la suis pas','Dans un tableur','Avec une autre app','Dans ma tête']},
+ {k:'grid',t:'Ton Pokémon préféré ?',sub:'Il fera la couverture de ton album et de ton widget'},
+ {k:'one',t:'Tu dépenses combien en cartes par mois ?',o:['Moins de 20 €','20 à 50 €','50 à 150 €','Plus de 150 €']},
+ {k:'stat',t:'Sur un an, ça fait environ 600 € de cartes.',sub:'Et tu ne sais pas combien elles valent aujourd\'hui.',big:'600 €',note:'Calculé à partir de ta réponse précédente'},
+ {k:'stat',t:'Ici, chaque carte compte dans ta valeur.',sub:'Tu la vois monter, carte après carte.',big:'↗'},
+ ...[['Scan','Pointe ta caméra, la carte est reconnue et ajoutée avec son prix.'],['Ta valeur','Un vrai solde : variation du jour, de la semaine, de l\'année.'],['Grade Lab','Note estimée + « grader ou garder », calculé en euros.'],['Alertes','Préviens-moi quand une de mes cartes bouge de 10 %.']].map(([a,b])=>({k:'feat',t:a,sub:b})),
+ {k:'quote',t:'Ceux qui suivent leur collection savent quand vendre.'},
+ {k:'perm',t:'On a besoin de ta caméra',sub:'Pour scanner tes cartes. Rien n\'est envoyé, la reconnaissance se fait sur ton téléphone.',ico:'cam',cta:'Autoriser la caméra'},
+ {k:'scan',t:'Prends ta meilleure carte.',sub:'On va voir ce qu\'elle vaut.'},
+ {k:'reveal',t:'Dracaufeu ex',sub:'151 · 199/165 · SIR'},
+ {k:'widget',t:'Garde ta valeur sous les yeux',sub:'Ajoute le widget : tu vois ta collection à chaque fois que tu déverrouilles ton téléphone.'},
+ {k:'tuto',t:'Comment ajouter le widget',steps:['Appui long sur ton écran d\'accueil','Touche le bouton + en haut','Cherche l\'app et choisis la taille']},
+ {k:'perm',t:'Sois prévenu quand ça bouge',sub:'Une alerte quand une de tes cartes prend ou perd 10 %, et un bilan chaque dimanche.',ico:'bell',cta:'Activer les notifications'},
+ {k:'commit',t:'Ton plan collectionneur',list:['Objectif : faire grossir ma collection','Album : Pikachu en couverture','Alertes : ±10 %','Widget : valeur sur 7 jours']},
+ {k:'loading',t:'On prépare ton album…',list:['Création de ton album','Import des prix du jour','Réglage de tes alertes','Préparation du widget']},
+ {k:'account',t:'Sauvegarde ta collection',sub:'Pour ne jamais la perdre, même si tu changes de téléphone.'},
+ {k:'paywall'}
+];
+window.obNext=()=>{st.ob=Math.min(st.ob+1,OB.length-1);render(true)};
+window.obPrev=()=>{if(st.ob>0){st.ob--;render(true)}};
+window.pick=(i,multi)=>{const k='q'+st.ob;let v=st.ans[k]||[];if(multi){v=v.includes(i)?v.filter(x=>x!==i):[...v,i];st.ans[k]=v;render()}else{st.ans[k]=[i];render();setTimeout(obNext,260)}};
+const obShell=(inner,{cta='Continuer',on='obNext()',alt='',dis=false,noBack=false}={})=>`<div class="ob"><div class="obtop">${noBack?'<span style="width:36px"></span>':`<button class="ib" onclick="obPrev()" aria-label="Retour">${ic('back')}</button>`}<div class="prog"><i style="width:${(st.ob+1)/OB.length*100}%"></i></div><span class="sm d num" style="width:40px;text-align:right">${st.ob+1}/${OB.length}</span></div><div class="body">${inner}</div>${cta?`<button class="btn p" ${dis?'disabled style="opacity:.4"':''} onclick="${on}">${cta}</button>`:''}${alt?`<button class="btn g" style="margin-top:6px">${alt}</button>`:''}</div>`;
+V.onboarding=()=>{const s=OB[st.ob],sel=st.ans['q'+st.ob]||[];
+ switch(s.k){
+ case 'splash':return obShell(`<div style="margin-top:20px">${s.body}</div><h2>${s.t}</h2>`,{cta:s.cta,alt:s.alt,noBack:1});
+ case 'info':return obShell(`<h2>${s.t}</h2><div class="stack" style="margin-top:18px">${s.list.map((x,i)=>`<div class="card row"><div class="ib">${ic(['scan','up','gem'][i])}</div><span>${x}</span></div>`).join('')}</div>`);
+ case 'name':return obShell(`<h2>${s.t}</h2><div class="input" style="height:52px;margin-top:16px"><input placeholder="${s.input}" value="Louis"></div>`);
+ case 'one':return obShell(`<h2>${s.t}</h2><div style="margin-top:18px">${s.o.map((o,i)=>`<button class="choice ${sel.includes(i)?'on':''}" onclick="pick(${i})">${o}<span class="ck">${sel.includes(i)?ic('check'):''}</span></button>`).join('')}</div>`,{cta:''});
+ case 'multi':return obShell(`<h2>${s.t}</h2><p class="m">${s.sub}</p><div style="margin-top:18px">${s.o.map((o,i)=>`<button class="choice ${sel.includes(i)?'on':''}" onclick="pick(${i},1)">${o}<span class="ck">${sel.includes(i)?ic('check'):''}</span></button>`).join('')}</div>`,{dis:!sel.length});
+ case 'grid':return obShell(`<h2>${s.t}</h2><p class="m">${s.sub}</p><div class="grid3" style="margin-top:16px">${['Pikachu','Dracaufeu','Évoli','Mew','Ronflex','Lucario','Mentali','Ectoplasma','Autre…'].map((p,i)=>`<button class="ph" style="aspect-ratio:1;${sel.includes(i)?'border-color:#fafafa;color:#fafafa':''}" onclick="pick(${i})">${p}</button>`).join('')}</div>`,{cta:''});
+ case 'stat':return obShell(`<div style="text-align:center;margin-top:60px"><div style="font-size:72px;font-weight:800;letter-spacing:-.03em">${s.big}</div><h2>${s.t}</h2><p class="m">${s.sub}</p>${s.note?`<p class="note">${s.note}</p>`:''}</div>`);
+ case 'feat':return obShell(`<div class="ph" style="height:340px;margin-top:12px">Vidéo courte de l'app : ${s.t}</div><h2>${s.t}</h2><p class="m">${s.sub}</p>`);
+ case 'quote':return obShell(`<div style="display:grid;place-items:center;height:100%;min-height:520px"><h2 style="text-align:center;font-size:30px">${s.t}</h2></div>`);
+ case 'perm':return obShell(`<div style="text-align:center;margin-top:70px"><div class="ib" style="width:72px;height:72px;margin:0 auto">${ic(s.ico)}</div><h2>${s.t}</h2><p class="m">${s.sub}</p><div class="card sm d" style="margin-top:20px">La fenêtre système d'iOS s'ouvre juste après ce bouton</div></div>`,{cta:s.cta,alt:'Plus tard'});
+ case 'scan':return obShell(`<h2>${s.t}</h2><p class="m">${s.sub}</p><div class="cam ph" style="height:380px;margin-top:14px;position:relative"><div class="frame" style="width:170px;height:237px;top:50%"></div></div>`,{cta:'Scanner',alt:'Pas de carte sous la main ? Essayer avec une carte démo'});
+ case 'reveal':return obShell(`<div style="text-align:center;margin-top:12px"><div class="ph cardimg pop" style="width:190px;margin:0 auto">Révélation façon booster<br>+ vibration</div><h2>${s.t}</h2><div class="sm d">${s.sub}</div><div style="font-size:30px;font-weight:700;margin-top:8px">412,50 €</div><span class="badge s" style="margin-top:6px">+412,50 € ajoutés à ta collection</span></div>`,{cta:'Génial, on continue'});
+ case 'widget':return obShell(`<div class="ph" style="height:300px;margin-top:12px;display:block;padding:18px"><div class="grid2" style="gap:12px"><div class="card" style="aspect-ratio:1;text-align:left"><div class="lbl">Ma collection</div><div style="font-weight:700;font-size:18px">2 481 €</div><div class="sm d">+3,2 % · 7 j</div></div><div class="card" style="aspect-ratio:1"><div class="ph" style="height:100%">Pikachu</div></div></div><div class="grid3" style="margin-top:12px;gap:12px">${Array.from({length:6},()=>'<div class="ph" style="aspect-ratio:1;border-radius:14px">app</div>').join('')}</div></div><h2>${s.t}</h2><p class="m">${s.sub}</p>`,{cta:'Ajouter le widget',alt:'Je le ferai plus tard'});
+ case 'tuto':return obShell(`<h2>${s.t}</h2><div class="stack" style="margin-top:14px">${s.steps.map((x,i)=>`<div class="card row"><span class="badge s">${i+1}</span><span class="sp">${x}</span><div class="ph" style="width:56px;height:56px">écran</div></div>`).join('')}</div>`,{cta:'C\'est fait'});
+ case 'commit':return obShell(`<h2>${s.t}</h2><div class="card stack" style="margin-top:14px;gap:8px">${s.list.map(x=>`<div class="row">${ic('check')}<span>${x}</span></div>`).join('')}</div><p class="note" style="margin-top:22px">Maintiens le bouton pour t'engager</p>`,{cta:'',on:''})+'';
+ case 'loading':return obShell(`<div style="margin-top:60px"><h2>${s.t}</h2><div class="stack" style="margin-top:16px">${s.list.map((x,i)=>`<div class="row" style="opacity:${i<3?1:.4}">${i<3?ic('check'):'<span style="width:18px"></span>'}<span>${x}</span></div>`).join('')}</div><div class="bar" style="margin-top:18px"><i style="width:75%"></i></div></div>`);
+ case 'account':return obShell(`<div style="margin-top:60px"><h2>${s.t}</h2><p class="m">${s.sub}</p><div class="stack" style="margin-top:20px"><button class="btn o" onclick="obNext()">Continuer avec Apple</button><button class="btn o" onclick="obNext()">Continuer avec Google</button><button class="btn g" onclick="obNext()">Avec un e-mail</button></div></div>`,{cta:''});
+ case 'paywall':return paywall(true);
+ }};
+window.plan='y';
+const paywall=(inOb)=>`<div class="ob"><div class="obtop"><span class="sp"></span><button class="ib" onclick="openSheet('downsell')" aria-label="Fermer">${ic('x')}</button></div><div class="body">
+<h2 style="margin-top:4px">Louis, ta collection t'attend.</h2>
+<div class="stack sm" style="gap:6px;margin:10px 0 14px">${['Ton album Pikachu et tes 1 284 cartes','Scans illimités + mode pile','Grade Lab et score de potentiel','Alertes de prix et widgets'].map(x=>`<div class="row">${ic('check')}<span>${x}</span></div>`).join('')}</div>
+<div class="card" style="margin-bottom:12px"><div class="lbl" style="margin-bottom:8px">Comment se passe l'essai</div>${[['Aujourd\'hui','Accès complet, rien à payer'],['Jour 5','On te prévient par notification'],['Jour 7','Début de l\'abonnement, annulable avant']].map(([a,b],i)=>`<div class="row sm" style="align-items:flex-start;padding:4px 0"><span class="badge ${i===0?'s':''}" style="width:72px;justify-content:center">${a}</span><span class="m">${b}</span></div>`).join('')}</div>
+${[['y','Annuel','39,99 €/an','Soit 0,77 €/sem · 7 jours gratuits','Le plus choisi'],['w','Hebdo','4,99 €/sem','3 jours gratuits','']].map(([k,a,b,c,d])=>`<button class="choice ${window.plan===k?'on':''}" style="min-height:64px" onclick="window.plan='${k}';render()"><div style="text-align:left"><div class="row"><b>${a}</b>${d?`<span class="badge s">${d}</span>`:''}</div><div class="sm d">${c}</div></div><span class="sp"></span><span class="num">${b}</span><span class="ck" style="margin-left:10px">${window.plan===k?ic('check'):''}</span></button>`).join('')}
+</div><button class="btn p" onclick="tab('home')">Commencer l'essai gratuit</button><div class="row sm d" style="justify-content:center;gap:14px;margin-top:10px"><span>Restaurer</span><span>Conditions</span><span>Confidentialité</span></div></div>`;
+V.paywall=()=>paywall(false);
+
+/* SHEETS */
+window.openSheet=k=>{const h={
+ sort:`<b>Trier par</b>${Object.entries(SORTS).map(([k,v])=>`<button class="opt" onclick="setSort('${k}')"><span>${v}</span>${st.sort===k?ic('check'):''}</button>`).join('')}<div class="lbl" style="margin:14px 0 6px">Regrouper par</div><div class="chips">${['Aucun','Set','Rareté','Pokémon','Langue'].map((x,i)=>`<span class="chip ${i===0?'on':''}">${x}</span>`).join('')}</div>`,
+ filter:`<div class="row"><b class="sp">Filtres</b><button class="sm m" onclick="clearF();openSheet('filter')">Tout effacer</button></div>${[['l','Langue',['FR','EN','JP']],['t','Type',['Brute','Gradée','Scellé']],['r','Rareté',['Commune','IR','AR','Alt Art','SIR','Gold']]].map(([g,t,o])=>`<div class="lbl" style="margin:14px 0 6px">${t}</div><div class="chips">${o.map(v=>`<button class="chip ${st.flt[g].includes(v)?'on':''}" onclick="tog('${g}','${v}')">${v}</button>`).join('')}</div>`).join('')}
+ <div class="lbl" style="margin:14px 0 6px">Prix</div><div class="row"><div class="input"><input placeholder="Min €"></div><div class="input"><input placeholder="Max €"></div></div>
+ <div class="lbl" style="margin:14px 0 6px">Autres</div>${['Doublons uniquement','Avec prix d\'achat','En perte'].map(x=>`<div class="opt"><span>${x}</span><div class="sw"></div></div>`).join('')}
+ <button class="btn p" style="margin-top:14px" onclick="closeSheet();render()">Voir ${cardsFor().length} cartes</button>`,
+ newfolder:`<b>Nouveau dossier</b><div class="input" style="margin:12px 0"><input placeholder="Nom du dossier"></div><div class="lbl" style="margin-bottom:6px">Icône</div><div class="chips" style="margin-bottom:14px">${['folder','gem','heart','tag','pack'].map((x,i)=>`<span class="chip ${i===0?'on':''}">${ic(x)}</span>`).join('')}</div><button class="opt" onclick="closeSheet();go('smartrule')"><span class="row">${ic('link')} Plutôt un dossier intelligent (règles)</span>${ic('chev')}</button><button class="btn p" style="margin-top:14px" onclick="closeSheet()">Créer</button>`,
+ foldermenu:`<b>Options du dossier</b>${[['Renommer','tag'],['Modifier la règle','wand'],['Partager le dossier','share'],['Exporter en CSV','dl'],['Supprimer','trash']].map(([a,i])=>`<button class="opt" onclick="closeSheet()"><span class="row">${ic(i)} ${a}</span></button>`).join('')}`,
+ downsell:`<div style="text-align:center"><b style="font-size:18px">Attends, une offre unique</b><p class="m" style="margin:8px 0 14px">L'accès à vie, payé une seule fois. Elle ne reviendra pas.</p><div class="card" style="margin-bottom:14px"><div style="font-size:28px;font-weight:700">89,99 €</div><div class="sm d">une fois · tout inclus pour toujours</div></div><button class="btn p" onclick="closeSheet();tab('home')">Je le prends</button><button class="btn g" style="margin-top:6px" onclick="closeSheet()">Non merci</button></div>`
+ }[k];document.getElementById('shc').innerHTML='<div class="grab"></div>'+h;document.getElementById('sheet').classList.add('on')};
+window.closeSheet=()=>document.getElementById('sheet').classList.remove('on');
+document.getElementById('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* hold to commit */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(!b)return;const bar=b.querySelector('i');let t0=performance.now();const tick=n=>{if(!b.dataset.h)return;const p=Math.min(1,(n-t0)/1400);bar.style.width=p*100+'%';if(p<1)requestAnimationFrame(tick);else{b.dataset.h='';obNext()}};b.dataset.h=1;requestAnimationFrame(tick);const up=()=>{if(b.dataset.h){b.dataset.h='';bar.style.width='0'}removeEventListener('pointerup',up)};addEventListener('pointerup',up)});
+
+/* SITEMAP + NOTES */
+const MAP=[
+ ['Onboarding',[['Splash','onboarding',0],['Questions','onboarding',3],['Chiffre « vérité »','onboarding',10],['Écrans bénéfices','onboarding',12],['Premier scan','onboarding',18],['Révélation','onboarding',19],['Pub du widget','onboarding',20],['Engagement','onboarding',23],['Paywall','onboarding',26]]],
+ ['Accueil',[['Accueil','home'],['Détail d\'une composition','breakdown','folder|grails'],['Alertes de prix','alerts'],['Choisir sa carte favorite','favpick'],['Classeur de la semaine','weekbinder']]],
+ ['Recherche',[['Recherche','search']]],
+ ['Collection',[['Toutes les collections','allsets'],['Dossiers','collection',null,'folders'],['Toutes les cartes + tri','collection',null,'cards'],['Sets','collection',null,'sets'],['Boosters ouverts','collection',null,'packs'],['Dossier','folder','grails'],['Dossier intelligent','folder','jp'],['Règles d\'un dossier','smartrule','jp'],['Set en classeur','set','151']]],
+ ['Scan',[['Scanner / Grade Lab','scan'],['Carte trouvée','scanresult','c1'],['Grade Lab','gradelab']]],
+ ['Marché',[['Marché','market'],['Calculateur d\'échange','trade']]],
+ ['Fiche carte',[['Fiche carte','card','c1']]],
+ ['Profil (avatar de l\'accueil)',[['Profil','profile'],['Carte des scans','scanmap'],['Récap mensuel','recap'],['Widgets','widgets'],['Réglages','settings']]]
+];
+const NOTES={
+ onboarding:{t:'Onboarding (27 écrans)',why:['Une question par écran, un tap, avance automatique : ça ne ressemble jamais à un formulaire','Barre de progression toujours visible','Le premier scan (écrans 18-19) arrive AVANT le paywall : l\'utilisateur vit le moment fort','Pub du widget façon Duolingo juste après la révélation, quand l\'envie est au max','Bouton à maintenir pour s\'engager (écran 24), puis chargement « on prépare ton album »','Fermer le paywall ouvre l\'offre à vie, une seule fois'],from:['Opal','Cal AI','Duolingo','Pokémon TCG Pocket']},
+ home:{t:'Accueil',why:['En haut : carrousel des cartes les plus précieuses (coverflow). La carte au centre pilote le nom, le prix et la variation juste dessous','Avatar en haut à droite = seule porte vers le profil (plus d\'onglet Profil)','Sous les prix : valeur totale façon solde bancaire, avec plage 24 h → Tout','« À essayer » : cases de recommandation de fonctionnalités (alertes de prix, widget, Grade Lab, règles), masquables avec la croix','« Mes collections » puis « Composition de ta valeur » : barres verticales avec % et valeur, un tap ouvre le détail','4 angles de lecture de la composition : Dossiers, Sets, Langues, Types'],from:['Opal (carrousel + cases de recommandation)','Yapa (collections avec valeur)','Apps bancaires (composition du patrimoine)']},
+ search:{t:'Recherche',why:['Onglet à gauche, juste après Accueil : accessible en un tap depuis n\'importe où','Récents en puces, résultats en liste avec prix','Depuis le scan, la loupe ouvre la même recherche avec un bouton retour'],from:['Opal (barre d\'onglets flottante)']},
+ breakdown:{t:'Détail d\'une composition',why:['Part de la valeur en gros, avec barre de progression','Répartition par rareté pour comprendre d\'où vient la valeur','Liste des cartes triées par valeur','Bouton pour ouvrir le dossier ou le set correspondant'],from:['Apps bancaires (détail d\'une ligne de patrimoine)']},
+ collection:{t:'Collection',why:['4 vues en segmenté : Dossiers, Cartes, Collections, Boosters','Dossiers en vrais dossiers : des cartes qui dépassent, un sticker devant, nom + nombre de cartes','Collections : une grande case avec la collection la plus avancée et tes cartes en éventail, puis « Toutes les collections Pokémon »','Cartes : seulement grille et liste','Tri et filtres sont deux boutons séparés, toujours au même endroit'],from:['Yapa (dossiers avec valeur, smart collections, packs ouverts)','Apple Fichiers (dossiers)']},
+ folder:{t:'Dossier',why:['Résumé de valeur en haut, puis les plus chères en carrousel','Un dossier intelligent affiche sa règle et un bouton Modifier','Même barre de tri/filtres que la vue Cartes : on n\'apprend qu\'une fois'],from:['Yapa']},
+ smartrule:{t:'Dossier intelligent',why:['Deux cartes reliées : c\'est le symbole des dossiers intelligents (plus de baguette)','Règles empilées et reliées par « et », comme les blocs d\'Apple Raccourcis','Chaque règle : champ · opérateur, puis la valeur dans un champ dessous','« Partir d\'un modèle » pour ne pas partir d\'une page blanche','Option clé : classer les nouveaux scans automatiquement'],from:['Yapa (Smart collections)','Apple Raccourcis','Règles de Pokéitem (capture)']},
+ set:{t:'Collection (set)',why:['Toutes les cartes du set : colorées si tu les as, grisées sinon','Filtre Tout / Possédées / Manquantes','Coût estimé pour finir le set','Accessible depuis « Toutes les collections » (sets commencés et à découvrir)'],from:['Pokellector, PokéCardex']},
+ scan:{t:'Scan',why:['Un toggle à 2 options : Scanner / Grade Lab. Le Grade Lab vit ici et nulle part ailleurs','« Mode pile » est un simple interrupteur sous le viseur : activé, chaque scan s\'empile et « Terminer » ouvre la révélation de tout d\'un coup','Les cartes gradées (slab) sont reconnues toutes seules : plus de mode dédié','« Classer dans : Auto » applique les règles des dossiers intelligents','Recherche manuelle en un tap si le scan échoue'],from:['Yapa (scan sur l\'appareil, illimité)','Collectr (multi-scan)']},
+ scanresult:{t:'Carte trouvée',why:['Révélation animée + montant ajouté à ta valeur','Langue, état, quantité, dossier pré-remplis : on valide en un tap','Prix d\'achat optionnel, jamais bloquant','« Pas la bonne carte ? » pour corriger sans tout recommencer'],from:['Pokémon TCG Pocket (révélation)']},
+ gradelab:{t:'Grade Lab',why:['Fourchette de note + niveau de confiance, jamais une note sèche','4 sous-notes avec le défaut nommé','Verdict en euros avec le calcul visible','Partageable : c\'est le moment TikTok'],from:['Apps de pré-grading, intégré à la collection']},
+ market:{t:'Marché',why:['Carte du jour avec une phrase « pourquoi »','Hausses / Baisses en segmenté','Bonnes affaires : cartes sous leur plus haut récent','Annonces sur ta wishlist : la moins chère trouvée, un tap pour voir toutes les annonces','Outil : calculateur d\'échange'],from:['Yapa (Card of the Day, Movers, Dip finder, Price watching, Trade Calculator)'],warn:'Yapa donne des avis acheter / vendre / garder. Ici on montre la tendance et son explication, pas un conseil : plus sûr juridiquement.'},
+ trade:{t:'Calculateur d\'échange',why:['Deux colonnes : Tu donnes / Tu reçois','Total en direct et verdict de ton point de vue','Marge « équilibré » réglable (±5 € par défaut)','Partager ou réinitialiser'],from:['Yapa (Trade Calculator)']},
+ card:{t:'Fiche carte',why:['Prix + variation, puis segmenté par état (NM → PSA 10)','« Acheter cette carte » : toutes les annonces Vinted, Leboncoin, Cardmarket, eBay pour cette carte précise, triées par prix, avec l\'écart au marché','Score de potentiel avec ses 3 raisons','Ce que tu possèdes et ta plus-value','Wishlist : la carte remonte ensuite sur l\'accueil'],from:['Yapa (like, price watching)']},
+ scanmap:{t:'Carte des scans',why:['Chaque scan enregistre où la carte a été trouvée (position approximative, désactivable)','Épingles avec le nombre de cartes : un tap ouvre le lieu avec ses cartes et leur valeur','Filtres : Tous, Trouvailles (cartes chères), Salons, Boutiques','Liste de tous les lieux en dessous, pour ceux qui préfèrent aux épingles','Raconte ta collection : « ma plus belle carte, je l\'ai trouvée là »'],from:['Yapa (Scan Map)']},
+
+ profile:{t:'Profil',why:['Ouvert depuis l\'avatar en haut à droite de l\'accueil, avec bouton retour','Stats en 4 tuiles','Carte des scans, badges, récap mensuel, widgets','Réglages : devise, source des prix, état par défaut'],from:['Yapa (Scan Map)','Opal (gemmes → badges)','Spotify Wrapped (récap)']},
+};
+const noteKey=()=>NOTES[st.screen]?st.screen:{weekbinder:'home',breakdown:'home',alerts:'home',favpick:'home',allsets:'set',likes:'collection',pilereview:'scan',scanhistory:'scan',settings:'profile',scanmap:'profile',badges:'profile',recap:'profile',widgets:'profile',paywall:'onboarding'}[st.screen]||'home';
+const renderMap=()=>{document.getElementById('map').innerHTML=`<h1>Wireframe UX</h1><div class="sub">App collection Pokémon · prototype cliquable</div>${MAP.map(([g,items])=>`<div class="grp">${g}</div>${items.map(([t,s,a,x])=>{const on=st.screen===s&&(s==='onboarding'?Math.abs(st.ob-a)<1:s==='collection'?st.seg===x:(a==null||st.arg===a));return `<button class="lnk ${on?'on':''}" onclick="jump('${s}',${a==null?'null':typeof a==='number'?a:`'${a}'`},${x?`'${x}'`:'null'})">${t}</button>`}).join('')}`).join('')}<p class="sub" style="margin-top:20px">Toutes les données (cartes, prix) sont fictives.</p>`};
+const renderNotes=()=>{const n=NOTES[noteKey()];document.getElementById('notes').innerHTML=`<h2>${n.t}</h2><h3>Choix UX</h3><ul>${n.why.map(x=>`<li>${x}</li>`).join('')}</ul><h3>Inspiré de</h3><div>${n.from.map(x=>`<span class="tag">${x}</span>`).join('')}</div>${n.warn?`<h3>Attention</h3><ul><li>${n.warn}</li></ul>`:''}`};
+
+const noTabX=()=>['onboarding','paywall'].includes(st.screen);
+const render=(top)=>{const scr=document.getElementById('scr');let h=V[st.screen]();
+ if(st.screen==='onboarding'&&OB[st.ob].k==='commit')h=h.replace('</div></div><p','</div></div><p')+'';
+ scr.innerHTML=h;
+ if(st.screen==='onboarding'&&OB[st.ob].k==='commit'){scr.querySelector('.ob').insertAdjacentHTML('beforeend','<button class="btn p hold"><i></i><span>Maintenir pour m\'engager</span></button>')}
+ if(st.screen==='onboarding'&&OB[st.ob].k==='loading'){clearTimeout(window._lt);window._lt=setTimeout(()=>{if(st.screen==='onboarding'&&OB[st.ob].k==='loading')obNext()},1800)}
+ scr.style.paddingBottom=noTabX()?'0':'90px';if(st.screen==='home')bindCf();
+ if(top)scr.scrollTop=0;
+ const noTab=['onboarding','paywall'].includes(st.screen);
+ document.getElementById('tb').style.display=noTab?'none':'grid';
+ document.getElementById('tb').innerHTML=[['home','home','Accueil'],['search','search','Recherche'],['scan','scan','Scan'],['collection','coll','Collection'],['market','up','Marché']].map(([k,i,t])=>k==='scan'?`<button class="tab scan" onclick="tab('scan')"><span class="bub">${ic(i)}</span></button>`:`<button class="tab ${st.tab===k?'on':''}" onclick="tab('${k}')">${ic(i)}<span>${t}</span></button>`).join('');
+ renderMap();renderNotes();};
+window.render=render;window.st=st;
+render(true);
+}
+</script>
+</body>
+</html>
