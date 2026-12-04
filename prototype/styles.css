@@ -14,6 +14,23 @@
   --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
   --inter:"Inter Display","Inter",-apple-system,system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
+  /* lueurs : couleurs de la carte au centre du carrousel (mises à jour par app.js) */
+  --g0:#3A7DBA;--g1:#69C8F0;--g2:#69F0D3;
+  /* échelle de texte iOS (Dynamic Type, taille par défaut « Large »), en pt = px CSS.
+     Façon Opal : SF Pro, titres en semi-gras serrés (−0,02 em), texte courant gris clair. */
+  --t-large:34px;   --l-large:41px;   /* Large Title */
+  --t-title1:28px;  --l-title1:34px;  /* Title 1 */
+  --t-title2:22px;  --l-title2:28px;  /* Title 2 */
+  --t-title3:20px;  --l-title3:25px;  /* Title 3 */
+  --t-head:17px;    --l-head:22px;    /* Headline (semi-gras) */
+  --t-body:17px;    --l-body:22px;    /* Body */
+  --t-callout:16px; --l-callout:21px; /* Callout */
+  --t-sub:15px;     --l-sub:20px;     /* Subheadline */
+  --t-foot:13px;    --l-foot:18px;    /* Footnote */
+  --t-cap1:12px;    --l-cap1:16px;    /* Caption 1 */
+  --t-cap2:11px;    --l-cap2:13px;    /* Caption 2 */
+  --track-title:-.02em;
+  --muted:#BCBBC0;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#000}
@@ -484,3 +501,79 @@ span.bar{display:block}
 .calc.tot{border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:12px;font-weight:600;color:#fff}
 .reveal.lab.on .acts{animation:fall .5s var(--ease) 2.2s forwards;transform:translateY(-14px)}
 .reveal.lab{background:rgba(0,0,0,.97)}
+
+/* =================================================================
+   Ajustements d'après la vidéo d'Opal (écran 390 × 844 pt, mesuré image par image)
+   ================================================================= */
+
+/* ---------- lueurs accordées à la carte du centre ---------- */
+.deco .g0,.panel .g0{fill:var(--g0);transition:fill .6s var(--ease)}
+.deco .g1,.panel .g1{fill:var(--g1);transition:fill .6s var(--ease)}
+.deco .g2,.panel .g2{fill:var(--g2);transition:fill .6s var(--ease)}
+#cglow{transition:opacity .1s linear}
+
+/* ---------- carrousel : parallaxe au défilement (scrollFx) ---------- */
+.carousel{transform-origin:50% 0;will-change:transform;z-index:2}
+.slide>.mount{transition:none}
+
+/* ---------- en-tête : Opal le centre à 22 pt sous la barre d'état, marges de 20 pt, contrôles de ~34 pt ---------- */
+.top{top:59px;height:34px;padding:0 20px}
+@media (max-width:520px){ .top{top:calc(env(safe-area-inset-top,0px) + 5px);padding:0 20px} }
+.top .logo{width:64px;height:31px;border-radius:0}
+.top .logo img{object-fit:contain}
+.top .sep{height:16px;margin:0 10px 0 8px}
+.search{height:34px;flex-basis:170px;padding:0 12px 0 10px;gap:7px}
+.search svg{width:16px;height:16px}
+.search input{font-size:var(--t-sub);letter-spacing:-.01em}
+.circle{width:34px;height:34px;margin:0 8px 0 10px}
+.game,.game .ring{width:34px;height:34px}
+.game .gimg{left:2.9px;top:2.9px;width:28.2px;height:28.2px}
+.view{padding-top:122px}
+.screen::before{height:108px}
+
+/* ---------- barre d'onglets : pilule compacte centrée, comme Opal (60 pt de haut, 22 pt du bas) ---------- */
+.tabbar{top:auto;bottom:22px;left:50%;transform:translateX(-50%);width:auto;height:60px;border-radius:30px;padding:4px;
+  display:flex;align-items:center;background:rgba(30,30,32,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4)}
+@media (max-width:520px){ .tabbar{bottom:max(22px,calc(env(safe-area-inset-bottom,0px) - 12px));width:auto} }
+.tgrp,.tgrp:last-of-type{position:static;display:flex}
+.tab{width:66px;height:52px;border-radius:26px;padding-top:7px;gap:3px;justify-content:flex-start;
+  font-family:var(--sf);font-size:var(--t-cap2);line-height:var(--l-cap2);font-weight:600;letter-spacing:0;color:rgba(255,255,255,.55)}
+.tab .ti{width:24px;height:24px;color:rgba(255,255,255,.55)}
+.tab.on{padding-top:7px;background:rgba(255,255,255,.1)}
+.plus,.plus:active{position:static;width:46px;height:46px;margin:0 6px;flex:none}
+@media (max-width:520px){ .plus{left:auto} }
+.homebar{top:919px;width:134px;left:148px;height:5px}
+
+/* ---------- échelle de texte (tokens iOS) appliquée aux écrans ---------- */
+.h1{font-size:var(--t-large);line-height:var(--l-large);font-weight:700;letter-spacing:var(--track-title)}
+.sub{font-size:var(--t-sub);line-height:var(--l-sub);color:#8E8E93}
+.shd b{font-size:var(--t-title3);line-height:var(--l-title3);letter-spacing:var(--track-title)}
+.shd span,.shd button{font-size:var(--t-sub)}
+.lbl,.more .lbl,.coll .lbl,.detail .lbl{font-size:var(--t-cap2);line-height:var(--l-cap2);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.big{font-size:var(--t-large);line-height:var(--l-large);font-weight:600;letter-spacing:var(--track-title)}
+.big2{font-size:var(--t-title2);line-height:var(--l-title2);letter-spacing:var(--track-title)}
+.s{font-size:var(--t-sub);line-height:var(--l-sub);color:var(--muted);letter-spacing:-.01em}
+.li b,.reco b,.task .t,.empty b{font-size:var(--t-head);line-height:var(--l-head)}
+.task .d,.why{font-size:var(--t-sub);line-height:var(--l-sub);color:var(--muted)}
+.fine{font-size:var(--t-foot);line-height:var(--l-foot)}
+.chip{font-size:var(--t-sub)}
+.seg button,.ranges button{font-size:var(--t-foot);font-weight:600}
+.btn{font-size:var(--t-head)}
+.btn.sm{font-size:var(--t-sub)}
+.opt{font-size:var(--t-body)}
+.opt .val,.ctl,.calc{font-size:var(--t-sub)}
+.cn{font-size:var(--t-sub)}
+.cp{font-size:var(--t-head)}
+.tag{font-size:var(--t-cap2);font-weight:600}
+.coll .ttl,.sheet h3{font-size:var(--t-head);font-weight:600}
+.sheet h3{font-size:var(--t-title3)}
+.detail .nm{font-size:var(--t-title1);line-height:var(--l-title1);font-weight:700;letter-spacing:var(--track-title)}
+.detail .st{font-size:var(--t-sub);color:#8E8E93}
+.vbox .big{font-size:var(--t-large)}
+/* accueil : chiffres comme les stats d'Opal (étiquette Caption 1 en capitales, valeur Title 2) */
+.prices .l{font-size:var(--t-cap1);line-height:var(--l-cap1);font-weight:600;letter-spacing:.04em}
+.prices .v{font-size:var(--t-title2);line-height:var(--l-title2)}
+.panel .hd b{font-size:var(--t-title1);line-height:var(--l-title1);letter-spacing:var(--track-title)}
+.panel .sub2{font-size:var(--t-sub);line-height:var(--l-sub);letter-spacing:-.01em;color:var(--muted);font-weight:500}
+.toast{font-size:var(--t-sub)}

@@ -4,7 +4,8 @@
 
 ## Ce qui marche
 
-- **Accueil** fidèle à Figma : carrousel (glisser, trackpad, tap sur une carte de côté), ligne de prix, panneaux qui défilent. En dessous, les stats du wireframe : valeur et courbe, idées à essayer, mouvements, sets, composition, semaine.
+- **Accueil** fidèle à Figma : carrousel en boucle infinie (glisser, trackpad, tap sur une carte de côté), ligne de prix, panneaux qui défilent. Toutes les lueurs prennent les couleurs de la carte au centre. Au défilement, le carrousel remonte moins vite que la page et s'efface, comme la scène d'Opal.
+- **En-tête, barre d'onglets et textes** recalés sur les proportions d'Opal (vidéo du 4 décembre 2026) : en-tête à 22 pt sous la barre d'état, barre d'onglets en pilule compacte de 60 pt, échelle de texte iOS (tokens `--t-*` dans `styles.css`). En dessous, les stats du wireframe : valeur et courbe, idées à essayer, mouvements, sets, composition, semaine.
 - **Fiche carte** par-dessus l'écran : effet holo, tour sur elle-même au tap, prix selon l'état, courbe à survoler, score, annonces, ventes, quantité, plus-value, retrait.
 - **Onglets de l'UX** : Accueil · Recherche · Scan (bouton central) · Collection · Marché. Le profil s'ouvre par le cercle en haut à droite.
 - **Collection** : Cartes, Collections, Dossiers, Boosters.

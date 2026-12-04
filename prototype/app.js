@@ -191,11 +191,11 @@ const panelBorder = `<svg class="pb" viewBox="0 0 390 154" preserveAspectRatio="
 const panelGrey = (val, pct, sub, c, act, id) => `<button class="panel grey" data-act="${act}" ${id ? `data-id="${id}"` : ''}>
   <span class="pfill"></span>
   <svg class="pd" viewBox="0 0 390 154" fill="none">
-    <g filter="url(#fb46)"><ellipse cx="274" cy="219.664" rx="95" ry="104.664" fill="#3A7DBA"/></g>
-    <g filter="url(#fb46)"><ellipse cx="262.67" cy="278.805" rx="54.9083" ry="57.1954" fill="#69C8F0"/></g>
-    <g filter="url(#fb46)"><ellipse cx="270.949" cy="222.387" rx="48.3716" ry="107.387" fill="#69F0D3" fill-opacity=".84"/></g>
-    <g filter="url(#fb63)"><ellipse cx="562" cy="241.5" rx="98" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
-    <g filter="url(#fb63)"><ellipse cx="11" cy="209.5" rx="106" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
+    <g filter="url(#fb46)"><ellipse class="g0" cx="274" cy="219.664" rx="95" ry="104.664" fill="#3A7DBA"/></g>
+    <g filter="url(#fb46)"><ellipse class="g1" cx="262.67" cy="278.805" rx="54.9083" ry="57.1954" fill="#69C8F0"/></g>
+    <g filter="url(#fb46)"><ellipse class="g2" cx="270.949" cy="222.387" rx="48.3716" ry="107.387" fill="#69F0D3" fill-opacity=".84"/></g>
+    <g filter="url(#fb63)"><ellipse class="g2" cx="562" cy="241.5" rx="98" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
+    <g filter="url(#fb63)"><ellipse class="g2" cx="11" cy="209.5" rx="106" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
     ${uStroke(99, '#6F6F6F', .18)}
   </svg>
   <span class="txt"><span class="hd"><b>${val}</b>${chg(pct)}</span><span class="sub2">${sub}</span></span>
@@ -211,21 +211,21 @@ const panelTeal = (val, pct, sub, series, act) => `<button class="panel teal" da
 /* calques fixes du cadre Figma : lueur sous la carte (couleurs de la carte au centre), bords sombres, reflet et lueurs turquoise */
 const decoUnder = () => `<svg class="deco under" viewBox="0 0 430 932" fill="none" aria-hidden="true">
   <g id="cglow">
-    <g filter="url(#fb46)"><ellipse cx="204" cy="271.245" rx="95" ry="94.2447" fill="#3A7DBA"/></g>
-    <g filter="url(#fb46)"><ellipse cx="192.67" cy="324.498" rx="54.9083" ry="51.5018" fill="#69C8F0"/></g>
-    <g filter="url(#fb46)"><ellipse cx="200.949" cy="273.697" rx="48.3716" ry="96.6972" fill="#69F0D3" fill-opacity=".84"/></g>
+    <g filter="url(#fb46)"><ellipse class="g0" cx="204" cy="271.245" rx="95" ry="94.2447" fill="#3A7DBA"/></g>
+    <g filter="url(#fb46)"><ellipse class="g1" cx="192.67" cy="324.498" rx="54.9083" ry="51.5018" fill="#69C8F0"/></g>
+    <g filter="url(#fb46)"><ellipse class="g2" cx="200.949" cy="273.697" rx="48.3716" ry="96.6972" fill="#69F0D3" fill-opacity=".84"/></g>
   </g>
   <rect x="-1" y="25" width="71" height="402" fill="url(#gEdgeL)"/>
   <rect x="340" y="141" width="90" height="286" fill="url(#gEdgeR)"/>
 </svg>`;
 const decoOver = () => `<svg class="deco over" viewBox="0 0 430 932" fill="none" aria-hidden="true">
   <g filter="url(#fb30)"><rect x="493.325" y="-12" width="58.8273" height="329.751" rx="29.4136" transform="rotate(34.6165 493.325 -12)" fill="#fff" fill-opacity=".08"/></g>
-  <g filter="url(#fb63)"><ellipse cx="492" cy="281.5" rx="98" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
-  <g filter="url(#fb63)"><ellipse cx="-59" cy="249.5" rx="106" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
-  <g filter="url(#fb63)"><ellipse cx="-64" cy="433.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".22"/></g>
-  <g filter="url(#fb63)"><ellipse cx="-50" cy="759.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".07"/></g>
-  <g filter="url(#fb63)"><ellipse cx="477" cy="537.5" rx="100" ry="63.5" fill="#69CAF0" fill-opacity=".22"/></g>
-  <g filter="url(#fb63)"><ellipse cx="482" cy="429.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".06"/></g>
+  <g filter="url(#fb63)"><ellipse class="g2" cx="492" cy="281.5" rx="98" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
+  <g filter="url(#fb63)"><ellipse class="g0" cx="-59" cy="249.5" rx="106" ry="77.5" fill="#69F0D3" fill-opacity=".21"/></g>
+  <g filter="url(#fb63)"><ellipse class="g2" cx="-64" cy="433.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".22"/></g>
+  <g filter="url(#fb63)"><ellipse class="g2" cx="-50" cy="759.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".07"/></g>
+  <g filter="url(#fb63)"><ellipse class="g1" cx="477" cy="537.5" rx="100" ry="63.5" fill="#69CAF0" fill-opacity=".22"/></g>
+  <g filter="url(#fb63)"><ellipse class="g2" cx="482" cy="429.5" rx="100" ry="63.5" fill="#69F0D3" fill-opacity=".06"/></g>
 </svg>`;
 
 V.home = () => {
@@ -249,7 +249,7 @@ V.home = () => {
     ${panelTeal(n + (n > 1 ? ' cartes' : ' carte'), n30 ? (n - n30) / n30 * 100 : 100, 'Dans ta collection, sur 30 jours.', cs30, 'coll-cards')}
   </div>
   <div class="carousel" id="car">
-    <div class="track" id="track">${list.map(({ c }, i) => `<div class="slide" data-i="${i}" data-id="${c.id}"><div class="mount"></div></div>`).join('')}</div>
+    <div class="track" id="track">${Array.from({ length:carTotal(list.length) }, (_, i) => list[i % list.length].c).map((c, i) => `<div class="slide" data-i="${i}" data-id="${c.id}"><div class="mount"></div></div>`).join('')}</div>
   </div>
   ${decoOver()}
   ${homeMore()}
@@ -320,42 +320,60 @@ function homeMore(){
 }
 
 /* carrousel : glisser, molette, flèches ; la carte du centre est vivante (holo), un tap la fait tourner et l'agrandit */
-const car = { i:0, list:[], holos:[] };
+/* boucle infinie : la liste est répétée (au moins 7 cartes), chaque carte se place à l'écart le plus court du centre */
+const car = { pos:0, list:[], holos:[], n:0, total:0 };
+const mod = (a, n) => ((a % n) + n) % n;
+const carTotal = n => n < 2 ? n : n * Math.ceil(7 / n);
+const carIdx = () => mod(car.pos, car.total);                 /* slide au centre */
+const carCard = () => car.list[mod(car.pos, car.n)] && car.list[mod(car.pos, car.n)].c;
+const slideOff = i => { const T = car.total, o = mod(i - car.pos, T); return car.n < 2 ? i - car.pos : o >= T / 2 ? o - T : o; };
 function mountCarousel(){
   const el = $('#car'); if (!el) return;
-  car.list = homeList(); car.holos = [];
-  if (car.i >= car.list.length) car.i = Math.max(0, car.list.length - 1);
-  if (car.fresh !== false){ car.i = Math.floor((car.list.length - 1) / 2); car.fresh = false; }
+  car.list = homeList(); car.holos = []; car.n = car.list.length; car.total = carTotal(car.n);
+  if (car.n < 2) car.pos = 0;
+  if (car.fresh !== false){ car.pos = Math.floor((car.n - 1) / 2); car.fresh = false; }
   el.querySelectorAll('.slide').forEach((s, i) => {
-    const c = car.list[i].c;
+    const c = car.list[i % car.n].c;
     car.holos[i] = holo(s.querySelector('.mount'), c, {
       zoom:1,
-      onTap: () => { if (i !== car.i) goSlide(i); else openDetail(c.id); return false; },
+      onTap: () => { const o = slideOff(i); if (o) goSlide(car.pos + o); else openDetail(c.id); return false; },
     });
   });
   layoutCarousel(false);
   bindCarouselDrag(el);
+  scrollFx();
 }
 function layoutCarousel(anim = true, dx = 0){
   const el = $('#car'); if (!el) return;
   const W = el.clientWidth, track = $('#track');
   track.classList.toggle('drag', !anim);
   /* Figma : carte centrale à x = 102 sur 430 (légèrement à gauche du centre) */
-  track.style.transform = `translateX(${W * 102 / 430 - car.i * PITCH + dx}px)`;
+  track.style.transform = `translateX(${W * 102 / 430 - car.pos * PITCH + dx}px)`;
   el.querySelectorAll('.slide').forEach((s, i) => {
-    const off = i - car.i + (-dx / PITCH), a = Math.min(Math.abs(off), 1);
-    s.style.left = i * PITCH + 'px';
+    const o = slideOff(i), off = o + (-dx / PITCH), a = Math.min(Math.abs(off), 1);
+    s.style.left = (car.pos + o) * PITCH + 'px';
     s.style.transform = `scale(${1 - (1 - SIDE) * a})`;
     s.style.opacity = 1 - .56 * a;
-    s.classList.toggle('center', i === car.i);
+    s.style.visibility = Math.abs(o) > 2 ? 'hidden' : '';
+    s.classList.toggle('center', o === 0);
     s.style.zIndex = 10 - Math.round(Math.abs(off));
-    s.classList.toggle('side', i !== car.i);
+    s.classList.toggle('side', o !== 0);
   });
-  const c = car.list[car.i] && car.list[car.i].c;
+  const c = carCard();
   if (c){
-    const g = $('#cglow'); if (g) [...g.children].forEach((x, k) => x.firstElementChild.setAttribute('fill', c.glow[k]));
+    const sc = $('#screen').style; c.glow.forEach((col, k) => sc.setProperty('--g' + k, col));
     renderPrices(c);
   }
+}
+/* défilement façon Opal : la scène du haut remonte moins vite que la page et s'efface */
+function scrollFx(){
+  const el = $('#car'); if (!el || ui.tab !== 'home') return;
+  const y = Math.max(0, $('#view').scrollTop), p = Math.min(1, y / 280);
+  car.fade = 1 - p;
+  el.style.transform = `translateY(${y * .35}px) scale(${1 - p * .08})`;
+  const g = $('#cglow'); if (g) g.style.opacity = 1 - p;
+  const pr = $('#prices'); if (pr) pr.style.opacity = 1 - Math.min(1, y / 360) * .7;
+  document.querySelectorAll('#car .slide > .mount').forEach(m => { m.style.opacity = car.fade; });
 }
 function renderPrices(c){
   const p = $('#prices'); if (!p) return;
@@ -364,10 +382,10 @@ function renderPrices(c){
     <div class="col"><div class="l">7 jours</div><div class="v">${d7 >= 0 ? '+' : '−'}${short(Math.abs(d7))}</div></div>
     <div class="col"><div class="l">Plus-value</div><div class="v">${pv >= 0 ? '+' : '−'}${short(Math.abs(pv))}</div></div>`;
 }
-function goSlide(i){
-  i = Math.max(0, Math.min(car.list.length - 1, i));
-  if (i === car.i){ layoutCarousel(); return; }
-  car.i = i; layoutCarousel(); haptic(8);
+function goSlide(p){
+  if (car.n < 2) p = 0;
+  if (p === car.pos){ layoutCarousel(); return; }
+  car.pos = p; layoutCarousel(); haptic(8);
 }
 function bindCarouselDrag(el){
   let x0 = null, dx = 0, moved = false;
@@ -381,14 +399,14 @@ function bindCarouselDrag(el){
   });
   const end = () => {
     if (x0 === null) return; x0 = null;
-    if (moved){ const steps = Math.round(-dx / PITCH) || (Math.abs(dx) > 40 ? -Math.sign(dx) : 0); goSlide(car.i + steps); layoutCarousel(); }
+    if (moved){ const steps = Math.round(-dx / PITCH) || (Math.abs(dx) > 40 ? -Math.sign(dx) : 0); goSlide(car.pos + steps); layoutCarousel(); }
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); el.addEventListener('pointerleave', end);
   el.addEventListener('click', e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   let wheelLock = 0;
   el.addEventListener('wheel', e => {
     if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8 || Date.now() < wheelLock) return;
-    e.preventDefault(); wheelLock = Date.now() + 350; goSlide(car.i + Math.sign(e.deltaX));
+    e.preventDefault(); wheelLock = Date.now() + 350; goSlide(car.pos + Math.sign(e.deltaX));
   }, { passive:false });
 }
 function showZoomInfo(c){
@@ -400,7 +418,7 @@ function showZoomInfo(c){
   info.innerHTML = `<b>${esc(c.name)}</b><span>${esc(c.set)} · ${c.no} · ${short(c.price)}</span>`;
   $('#zoomcta').dataset.id = c.id;
 }
-const closeZoom = () => { const h = car.holos[car.i]; if (h && h.active) h.deactivate(); else zoomOn(false); };
+const closeZoom = () => { const h = car.holos[carIdx()]; if (h && h.active) h.deactivate(); else zoomOn(false); };
 
 /* ---------------- Recherche ---------------- */
 function addRecent(t){ t = (t || '').trim(); if (!t) return; S.recent = [t, ...(S.recent || []).filter(x => norm(x) !== norm(t))].slice(0, 6); save(); }
@@ -899,7 +917,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* masque du haut seulement quand la page a défilé */
-$('#view').addEventListener('scroll', () => $('#screen').classList.toggle('scrolled', $('#view').scrollTop > 4), { passive:true });
+$('#view').addEventListener('scroll', () => { $('#screen').classList.toggle('scrolled', $('#view').scrollTop > 4); requestAnimationFrame(scrollFx); }, { passive:true });
 
 /* mode capture (?shot) : cadre à 4 px du bord, 9:41, sans animation, pour comparer au PNG Figma */
 const SHOT = /shot/.test(location.search + location.hash);

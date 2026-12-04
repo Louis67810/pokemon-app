@@ -61,6 +61,8 @@ Dans `app.js` :
 - `homeMore()` : les stats sous les panneaux de l'accueil.
 - `openScan()`, `shoot()`, `labShoot()` et `gradeCalc()` : le scan et le Grade Lab.
 - `openDetail()` et `detailHTML()` : la fiche carte. `openColl()` et `collHTML()` : l'écran Collection.
+- `mountCarousel()`, `layoutCarousel()` : le carrousel en boucle (la liste est répétée, chaque carte se place à l'écart le plus court du centre). `scrollFx()` : l'effacement au défilement. Les lueurs lisent `--g0`, `--g1`, `--g2`, mises à jour avec la carte du centre.
+- Les tailles de texte passent par les tokens `--t-*` (échelle iOS) en haut de `styles.css`.
 - `holo()` crée une carte animée, `spin()` la fait tourner, `gcHolos()` libère celles qui ont quitté la page.
 - Un seul écouteur de clic lit `data-act` : pour un nouveau bouton, ajoute un `case`.
 
