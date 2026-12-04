@@ -7,9 +7,8 @@
 const ICON = {
   home: '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M17.519 7.749a.75.75 0 0 0-1.5 0h1.5Zm-14 0a.75.75 0 0 0-1.5 0h1.5Zm14.72 2.53a.75.75 0 1 0 1.06-1.06l-1.06 1.06ZM9.769.749l.53-.53a.75.75 0 0 0-1.06 0l.53.53Zm-9.53 8.47a.75.75 0 1 0 1.06 1.06L.239 9.219Zm4.53 10.28h10v-1.5h-10v1.5Zm12.75-2.75v-9h-1.5v9h1.5Zm-14 0v-9h-1.5v9h1.5Zm15.78-7.53-9-9-1.06 1.06 9 9 1.06-1.06Zm-10.06-9-9 9 1.06 1.06 9-9-1.06-1.06Zm5.53 19.28a2.75 2.75 0 0 0 2.75-2.75h-1.5c0 .69-.56 1.25-1.25 1.25v1.5Zm-10-1.5c-.69 0-1.25-.56-1.25-1.25h-1.5a2.75 2.75 0 0 0 2.75 2.75v-1.5Z"/></svg>',
   homeOn: '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2.351 13.214c-.353-2.298-.53-3.446-.095-4.465.434-1.018 1.398-1.715 3.325-3.108L7.021 4.6C9.418 2.867 10.617 2 12 2c1.383 0 2.582.867 4.979 2.6l1.44 1.041c1.927 1.393 2.89 2.09 3.325 3.108.434 1.019.258 2.167-.095 4.465l-.301 1.958c-.5 3.257-.751 4.885-1.919 5.856C18.261 22 16.554 22 13.139 22h-2.278c-3.415 0-5.122 0-6.29-.971-1.168-.971-1.418-2.6-1.918-5.856l-.302-1.959Z" fill="currentColor"/><path d="m8.749 18.491.25 3.509h6l.251-3.509A3.258 3.258 0 0 0 12 15a3.258 3.258 0 0 0-3.25 3.491Z" fill="#080808"/></svg>',
-  tasks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16V8c0-2.828 0-4.243-.879-5.121C18.243 2 16.828 2 14 2h-4c-2.828 0-4.243 0-5.121.879C4 3.757 4 5.172 4 8v8c0 2.828 0 4.243.879 5.121C5.757 22 7.172 22 10 22h4c2.828 0 4.243 0 5.121-.879C20 20.243 20 18.828 20 16Z"/><path d="M8 15h4m-4-4h8m-.5-9h-7c0 1.414 0 2.121.44 2.56.439.44 1.146.44 2.56.44h1c1.414 0 2.121 0 2.56-.44.44-.439.44-1.146.44-2.56Z"/></svg>',
-  ranks: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13.408 2.536 12.425.295c-.162-.389-.67-.403-.85 0l-.983 2.241-2.18.351c-.387.066-.554.605-.266.928L9.73 5.55l-.375 2.442c-.059.436.341.774.7.572l1.954-1.163 1.942 1.144c.358.202.762-.136.7-.572l-.375-2.442 1.583-1.715c.283-.32.12-.858-.267-.928l-2.18-.352h-.004ZM10.667 12c-1.104 0-2 1.008-2 2.25v7.5c0 1.242.896 2.25 2 2.25h2.666c1.105 0 2-1.008 2-2.25v-7.5c0-1.242-.895-2.25-2-2.25h-2.666ZM2 15c-1.104 0-2 1.008-2 2.25v4.5C0 22.992.896 24 2 24h2.667c1.104 0 2-1.008 2-2.25v-4.5c0-1.242-.896-2.25-2-2.25H2Zm15.333 5.25v1.5c0 1.242.896 2.25 2 2.25H22c1.104 0 2-1.008 2-2.25v-1.5c0-1.242-.896-2.25-2-2.25h-2.667c-1.104 0-2 1.008-2 2.25Z"/></svg>',
-  profile: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Z"/><path d="M4.271 18.346S6.5 15.5 12 15.5s7.73 2.846 7.73 2.846M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>',
+  coll: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2.5"/><path d="M8 4h9a3 3 0 0 1 3 3v10"/></svg>',
+  market: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
   back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
   bell: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
   cam: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="6" width="10" height="12" rx="1.5"/></svg>',
@@ -56,13 +55,13 @@ const DEFAULT = () => ({
   items:[ { id:'umbreon',  qty:1, paid:890,  added:Date.now()-86400e3*40, cond:'NM' },
           { id:'dawn',     qty:1, paid:74,   added:Date.now()-86400e3*12, cond:'NM' },
           { id:'venusaur', qty:1, paid:11.5, added:Date.now()-86400e3*20, cond:'NM' } ],
-  alerts:{}, wish:{}, dis:{}, packs:{ 0:6, 1:4, 2:3, 3:1 }, stats:{ scans:0, adds:0, views:0, searches:0 }, claimed:{}, xp:0,
+  alerts:{}, wish:{}, dis:{}, recent:[], grade:{}, packs:{ 0:6, 1:4, 2:3, 3:1 }, stats:{ scans:0, adds:0, views:0, searches:0 }, claimed:{}, xp:0,
 });
 let S;
 try { S = Object.assign(DEFAULT(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = DEFAULT(); }
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
-const ui = { tab:'home', q:'', detail:null, range:'7J', cond:'NM', src:'Tous', vrange:'7 j', compo:'set', cseg:'cards', folder:'all' };
+const ui = { tab:'home', q:'', detail:null, range:'7J', cond:'NM', src:'Tous', vrange:'7 j', compo:'set', cseg:'cards', folder:'all', trade:{ give:[], get:[] }, smode:'scan', labStep:0 };
 
 /* ---------------- utilitaires ---------------- */
 const $ = s => document.querySelector(s);
@@ -85,13 +84,13 @@ const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2200); }
 const haptic = (ms=10) => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(ms); } catch {} };
 
-/* ---------------- tâches ---------------- */
+/* ---------------- badges (anciennes « tâches ») ---------------- */
 const TASKS = [
-  { id:'scan',   t:'Scanne ta première carte',      d:'Touche + puis Scanner',            xp:50,  goal:1,    val:() => S.stats.scans },
+  { id:'scan',   t:'Scanne ta première carte',      d:'Touche le bouton Scan',            xp:50,  goal:1,    val:() => S.stats.scans },
   { id:'add3',   t:'Ajoute 3 cartes',               d:'Scan ou recherche, au choix',      xp:80,  goal:3,    val:() => S.stats.adds },
   { id:'view',   t:'Ouvre la fiche d\'une carte',   d:'Touche une carte sur l\'accueil',  xp:20,  goal:1,    val:() => S.stats.views },
   { id:'alert',  t:'Crée une alerte de prix',       d:'La cloche, dans une fiche carte',  xp:40,  goal:1,    val:() => Object.values(S.alerts).filter(Boolean).length },
-  { id:'search', t:'Fais une recherche',            d:'Barre de recherche en haut',       xp:20,  goal:1,    val:() => S.stats.searches },
+  { id:'search', t:'Fais une recherche',            d:'Onglet Recherche',       xp:20,  goal:1,    val:() => S.stats.searches },
   { id:'value',  t:'Atteins 1 500 € de collection', d:'Ta valeur totale',                 xp:150, goal:1500, val:() => total(), money:true },
 ];
 const taskState = t => S.claimed[t.id] ? 'done' : t.val() >= t.goal ? 'ready' : 'todo';
@@ -403,49 +402,102 @@ function showZoomInfo(c){
 }
 const closeZoom = () => { const h = car.holos[car.i]; if (h && h.active) h.deactivate(); else zoomOn(false); };
 
-V.tasks = () => {
-  const done = TASKS.filter(t => S.claimed[t.id]).length, lvl = 1 + Math.floor(S.xp / 200), into = S.xp % 200;
-  return `<div class="page">
-    <div class="h1">Tasks</div><div class="sub">${done}/${TASKS.length} terminées · niveau ${lvl}</div>
-    <div class="box" style="margin-bottom:14px">
-      <div class="row"><div class="sp"><div class="lbl">EXPÉRIENCE</div><div class="big">${S.xp} XP</div></div><div class="lbl">${200 - into} XP avant niv. ${lvl + 1}</div></div>
-      <div class="bar" style="margin-top:12px"><i style="width:${into / 2}%"></i></div>
+/* ---------------- Recherche ---------------- */
+function addRecent(t){ t = (t || '').trim(); if (!t) return; S.recent = [t, ...(S.recent || []).filter(x => norm(x) !== norm(t))].slice(0, 6); save(); }
+const rowCard = (c, sub) => {
+  const own = S.items.some(i => i.id === c.id);
+  return `<button class="li" data-act="open" data-id="${c.id}"><img src="${c.img}" alt="" class="rimg"><span class="sp"><b>${esc(c.name)}</b><span class="s" style="display:block">${sub || `${esc(c.set)} · ${c.no} · ${c.lang}`}</span>${own ? '<span class="tag">Dans ta collection</span>' : ''}</span><span class="r"><b>${short(c.price)}</b><br>${chg(changePct(c.id))}</span></button>`;
+};
+V.search = () => {
+  const q = norm(ui.q.trim());
+  if (!q){
+    const rec = S.recent || [], tr = CATALOG.slice().sort((a, b) => changePct(b.id) - changePct(a.id));
+    return `<div class="page"><div class="h1">Recherche</div><div class="sub">Une carte, un set, un numéro. Tape dans la barre du haut.</div>
+      ${rec.length ? `<div class="shd" style="margin-top:6px"><b>Récentes</b><button data-act="clear-recent">Effacer</button></div>
+        <div class="chips">${rec.map(t => `<button class="chip" data-act="recent" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      <div class="shd"><b>Ça bouge cette semaine</b></div>
+      <div class="box list">${tr.map(c => rowCard(c)).join('')}</div></div>`;
+  }
+  const l = CATALOG.filter(c => norm(`${c.name} ${c.set} ${c.no} ${c.lang} ${c.rarity}`).includes(q));
+  return `<div class="page"><div class="h1">Recherche</div><div class="sub">${l.length} résultat${l.length > 1 ? 's' : ''} pour « ${esc(ui.q.trim())} »</div>
+    ${l.length ? `<div class="box list">${l.map(c => rowCard(c)).join('')}</div>`
+      : `<div class="empty" style="margin:20px 0">Aucune carte trouvée.<br>Essaie un autre nom ou un numéro.</div>`}
+    <div class="fine" style="margin-top:14px">Le catalogue de la démo compte ${CATALOG.length} cartes.</div></div>`;
+};
+
+/* ---------------- Marché : tendances et explications, jamais un conseil d'achat ou de vente ---------------- */
+const hi30 = id => Math.max(...HIST[id].slice(-31));
+const offerMin = c => { const o = SOURCES.slice().sort((a, b) => a[3] - b[3])[0]; return { src:o[0], price:c.price * o[3], note:o[4] }; };
+const dayWhy = c => {
+  const d7 = changePct(c.id), d30 = changePct(c.id, 30), off = (c.price / hi30(c.id) - 1) * 100;
+  if (d7 >= 2) return `Elle gagne ${pctTxt(d7)} en 7 jours, après ${pctTxt(d30)} sur 30 jours.`;
+  if (d7 <= -2) return `Elle recule de ${Math.abs(Math.round(d7))} % en 7 jours et se trouve ${Math.abs(Math.round(off))} % sous son plus haut des 30 derniers jours.`;
+  return `Prix stable cette semaine (${pctTxt(d7)}), ${pctTxt(d30)} sur 30 jours.`;
+};
+V.market = () => {
+  const day = CATALOG[Math.floor(Date.now() / 864e5) % CATALOG.length];
+  const mov = CATALOG.slice().sort((a, b) => changePct(b.id) - changePct(a.id));
+  const deals = CATALOG.filter(c => c.price / hi30(c.id) - 1 <= -.05).sort((a, b) => a.price / hi30(a.id) - b.price / hi30(b.id));
+  const watched = CATALOG.filter(c => S.alerts[c.id]), wished = CATALOG.filter(c => S.wish[c.id]);
+  const T = ui.trade, sum = ids => ids.reduce((t, id) => t + byId(id).price, 0), g = sum(T.give), r = sum(T.get), diff = r - g;
+  const verdict = !T.give.length && !T.get.length ? 'Choisis des cartes de chaque côté.'
+    : Math.abs(diff) <= 5 ? 'Échange équilibré (à ±5 € près).'
+    : diff > 0 ? `Tu reçois ${money(diff)} de plus que tu ne donnes.` : `Tu donnes ${money(-diff)} de plus que tu ne reçois.`;
+  const chipsFor = side => `<div class="chips" style="margin:0 0 10px">${CATALOG.map(c => `<button class="chip ${T[side].includes(c.id) ? 'on' : ''}" data-act="trade" data-side="${side}" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
+  return `<div class="page"><div class="h1">Marché</div><div class="sub">Ce qui bouge, et pourquoi.</div>
+    <button class="box dayc" data-act="open" data-id="${day.id}"><img src="${day.img}" alt=""><span class="sp"><span class="lbl">CARTE DU JOUR</span><b class="big2" style="display:block;font-size:20px">${esc(day.name)}</b><span class="s" style="display:block;margin:2px 0 8px">${short(day.price)} · ${pctTxt(changePct(day.id))} sur 7 j</span><span class="why" style="display:block">${dayWhy(day)}</span></span></button>
+
+    <div class="shd"><b>Hausses et baisses</b><span>7 jours</span></div>
+    <div class="box list">${mov.map(c => rowCard(c)).join('')}</div>
+
+    <div class="shd"><b>Bonnes affaires</b></div>
+    ${deals.length ? `<div class="box list">${deals.map(c => rowCard(c, `${Math.abs(Math.round((c.price / hi30(c.id) - 1) * 100))} % sous son plus haut sur 30 j`)).join('')}</div>`
+      : `<div class="box"><div class="s">Aucune carte n'est nettement sous son plus haut récent pour l'instant.</div></div>`}
+
+    <div class="shd"><b>Cartes surveillées</b></div>
+    ${watched.length ? `<div class="box list">${watched.map(c => rowCard(c)).join('')}</div>`
+      : `<div class="box"><div class="s">Touche la cloche sur une fiche carte pour la surveiller.</div></div>`}
+
+    <div class="shd"><b>Ta wishlist</b></div>
+    ${wished.length ? `<div class="box list">${wished.map(c => { const o = offerMin(c); return rowCard(c, `Moins cher : ${money(o.price)} sur ${o.src} · ${esc(o.note)}`); }).join('')}</div>`
+      : `<div class="box"><div class="s">Touche le cœur sur une fiche carte pour l'ajouter ici. Tu verras l'annonce la moins chère.</div></div>`}
+
+    <div class="shd"><b>Calculateur d'échange</b></div>
+    <div class="box">
+      <div class="lbl" style="margin-bottom:8px">TU DONNES · ${money(g)}</div>${chipsFor('give')}
+      <div class="lbl" style="margin:6px 0 8px">TU REÇOIS · ${money(r)}</div>${chipsFor('get')}
+      <div class="verdict ${T.give.length || T.get.length ? (Math.abs(diff) <= 5 ? 'ok' : '') : ''}">${verdict}</div>
+      <div class="fine">Prix du marché pour des cartes en NM.</div>
     </div>
+    <div class="fine" style="margin:18px 4px 0">On montre une tendance et son explication, jamais un conseil d'acheter ou de vendre. Données de démonstration.</div>
+  </div>`;
+};
+
+/* ---------------- Profil (s'ouvre par le cercle en haut à droite) ---------------- */
+V.profile = () => {
+  const t = total(), pv = t - paidTotal();
+  const spent = S.items.filter(i => Date.now() - i.added < 30 * 864e5).reduce((a, i) => a + i.paid * i.qty, 0);
+  const finished = Object.entries(SETS).filter(([n, tot]) => S.items.filter(i => byId(i.id).set === n).length >= tot).length;
+  const nb = TASKS.filter(t => S.claimed[t.id]).length;
+  return `<div class="page">
+    <div class="prof"><div class="av">${esc((S.name || '?')[0].toUpperCase())}</div>
+      <input id="nameIn" value="${esc(S.name)}" maxlength="18" aria-label="Ton prénom"><div class="sub" style="margin:4px 0 0">Collectionneur Pokémon</div></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="box"><div class="lbl">CARTES</div><b>${count()}</b></div>
+      <div class="box"><div class="lbl">SETS FINIS</div><b>${finished}</b></div>
+      <div class="box"><div class="lbl">PLUS-VALUE</div><b style="color:${pv >= 0 ? 'var(--green)' : 'var(--red)'}">${pv >= 0 ? '+' : '−'}${short(Math.abs(pv))}</b></div>
+      <div class="box"><div class="lbl">DÉPENSÉ (30 J)</div><b>${short(spent)}</b></div>
+    </div>
+    <div class="shd" style="margin-top:22px"><b>Badges</b><span>${nb}/${TASKS.length}</span></div>
     <div class="stack">${TASKS.map(t => {
       const st = taskState(t), v = Math.min(t.val(), t.goal), p = v / t.goal * 100;
       return `<button class="task ${st}" data-act="task" data-id="${t.id}">
         <span class="ic">${st === 'done' ? ICON.check : ICON.spark}</span>
-        <span class="sp"><div class="t">${t.t}</div><div class="d">${st === 'ready' ? 'Touche pour récupérer tes XP' : t.money ? `${money(v)} / ${money(t.goal)}` : t.d}</div>
+        <span class="sp"><div class="t">${t.t}</div><div class="d">${st === 'ready' ? 'Touche pour le débloquer' : t.money ? `${money(v)} / ${money(t.goal)}` : t.d}</div>
           ${st === 'todo' ? `<div class="bar"><i style="width:${p}%"></i></div>` : ''}</span>
-        <span class="xp">${st === 'done' ? 'Fait' : '+' + t.xp + ' XP'}</span></button>`;
-    }).join('')}</div></div>`;
-};
-
-const PEOPLE = [['Mila','#F2D46B',4820],['Hugo','#7FB7E6',3655],['Inès','#E8A7C8',2240],['Noah','#82E877',1610],['Léa','#D999C3',980],['Sacha','#F59E66',720],['Jules','#B8A6F2',415],['Chloé','#6EE7D8',190]];
-V.ranks = () => {
-  const mult = { Amis:1, France:7.3, Monde:21 }[ui.scope || 'Amis'];
-  const me = [S.name || 'Moi', '#ffffff', total(), true];
-  const rows = [...PEOPLE.map(p => [p[0], p[1], p[2] * mult, false]), me].sort((a, b) => b[2] - a[2]);
-  const top = rows.slice(0, 3), pos = rows.indexOf(me) + 1;
-  const av = r => `<span class="av" style="background:${r[1]}">${esc(r[0][0])}</span>`;
-  return `<div class="page">
-    <div class="h1">Ranks</div><div class="sub">Classement par valeur de collection · tu es ${pos}${pos === 1 ? 'er' : 'e'}</div>
-    <div class="seg">${['Amis','France','Monde'].map(k => `<button class="${(ui.scope||'Amis') === k ? 'on' : ''}" data-act="scope" data-k="${k}">${k}</button>`).join('')}</div>
-    <div class="podium">${[top[1], top[0], top[2]].map((r, i) => `<div class="${i === 1 ? 'p1' : ''}">${av(r)}<div class="nm">${esc(r[0])}</div><div class="v">${money(r[2])}</div><div class="blk" style="height:${[64, 88, 48][i]}px">${[2, 1, 3][i]}</div></div>`).join('')}</div>
-    <div class="box" style="padding:8px 10px">${rows.map((r, i) => `<div class="rank ${r[3] ? 'me' : ''}"><span class="n">${i + 1}</span>${av(r)}<span class="sp"><div class="nm">${esc(r[0])}${r[3] ? ' · toi' : ''}</div><div class="s">${r[3] ? count() : Math.round(r[2] / 14)} cartes</div></span><span class="v">${money(r[2])}</span></div>`).join('')}</div>
-  </div>`;
-};
-
-V.profile = () => {
-  const t = total(), pv = t - paidTotal();
-  return `<div class="page">
-    <div class="prof"><div class="av">${esc((S.name || '?')[0].toUpperCase())}</div>
-      <input id="nameIn" value="${esc(S.name)}" maxlength="18" aria-label="Ton prénom"><div class="sub" style="margin:4px 0 0">Collectionneur Pokémon · ${S.xp} XP</div></div>
-    <div class="stats">
-      <div class="box"><div class="lbl">VALEUR</div><b>${short(t)}</b></div>
-      <div class="box"><div class="lbl">CARTES</div><b>${count()}</b></div>
-      <div class="box"><div class="lbl">PLUS-VALUE</div><b style="color:${pv >= 0 ? 'var(--green)' : 'var(--red)'}">${pv >= 0 ? '+' : '−'}${short(Math.abs(pv))}</b></div>
-    </div>
+        <span class="xp">${st === 'done' ? 'Débloqué' : st === 'ready' ? 'Prêt' : ''}</span></button>`;
+    }).join('')}</div>
+    <div class="shd"><b>Réglages</b></div>
     <div class="box" style="padding:4px 16px;margin-bottom:12px">
       <button class="opt" data-act="notif"><span class="ic">${ICON.bell}</span><span class="sp">Notifications de prix</span><span class="sw ${S.notif ? 'on' : ''}"></span></button>
       <button class="opt" data-act="currency"><span class="ic">${ICON.coin}</span><span class="sp">Devise</span><span class="val">${S.currency === '€' ? 'Euro (€)' : 'Dollar ($)'}</span></button>
@@ -464,16 +516,21 @@ function renderTab(anim = true){
   gcHolos();
   if (ui.tab === 'home') mountCarousel();
   if (anim){ v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }
-  document.querySelectorAll('.tab').forEach(b => {
-    const on = b.dataset.tab === ui.tab, k = b.querySelector('.ti').dataset.icon;
-    b.classList.toggle('on', on);
-    b.querySelector('.ti').innerHTML = k === 'home' && on ? ICON.homeOn : ICON[k];
-  });
+  hlTabs();
   updateRing();
   const ni = $('#nameIn');
   if (ni) ni.addEventListener('change', () => { S.name = ni.value.trim() || 'Moi'; save(); renderTab(false); });
 }
-function goTab(t){ if (ui.tab === t){ $('#view').scrollTo({ top:0, behavior:'smooth' }); return; } ui.tab = t; $('#view').scrollTop = 0; renderTab(); haptic(); }
+function hlTabs(){
+  const cur = $('#coll').classList.contains('on') ? 'coll' : ui.tab;
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === cur, k = b.querySelector('.ti').dataset.icon;
+    b.classList.toggle('on', on);
+    b.querySelector('.ti').innerHTML = k === 'home' && on ? ICON.homeOn : ICON[k];
+  });
+}
+function goTab(t){ if (ui.tab === t){ $('#view').scrollTo({ top:0, behavior:'smooth' }); return; } ui.tab = t;
+  if (ui.q){ ui.q = ''; $('#q').value = ''; } $('#view').scrollTop = 0; renderTab(); haptic(); }
 
 /* ---------------- fiche carte (s'ouvre par-dessus, depuis le bas) ---------------- */
 const CONDS = { 'NM':1, 'EX':.78, 'GD':.55, 'PSA 9':1.9, 'PSA 10':3.4 };
@@ -525,6 +582,8 @@ function detailHTML(id){
         ${pot.why.map(t => `<div class="why">${esc(t)}</div>`).join('')}
         <div class="fine">Indicateur, pas un conseil d'investissement.</div></div>
 
+      ${S.grade && S.grade[id] ? `<div class="box dsec"><div class="lbl">GRADE LAB</div><div class="big2">PSA ${S.grade[id].lo} – ${S.grade[id].hi} <span>confiance ${S.grade[id].conf.toLowerCase()}</span></div>
+        <div class="why">${S.grade[id].gain >= 0 ? `Gain attendu après frais : +${money(S.grade[id].gain)}` : `Gain attendu après frais : −${money(Math.abs(S.grade[id].gain))}`}</div><div class="fine">Estimation, pas un conseil d'investissement.</div></div>` : ''}
       <div class="shd"><b>Acheter cette carte</b><span>${SOURCES.length} annonces</span></div>
       <div class="chips">${['Tous','Vinted','Leboncoin','Cardmarket','eBay'].map(k => `<button class="chip ${ui.src === k ? 'on' : ''}" data-act="src" data-k="${k}">${k}</button>`).join('')}</div>
       <div class="box list">${offers.map(x => `<div class="li"><span class="src">${x[0]}</span><span class="sp"><span class="row" style="gap:6px"><b>${x[1]}</b>${x[3] < .95 ? `<span class="tag">−${Math.round((1 - x[3]) * 100)} %</span>` : ''}</span><span class="s">${x[2]}</span></span><span class="r"><b>${money(c.price * x[3])}</b><span class="s">${x[4]}</span></span></div>`).join('')}</div>
@@ -625,7 +684,7 @@ function collHTML(){
     </div>`;
 }
 function renderColl(reset){ const el = $('#coll'), y = el.scrollTop; el.innerHTML = collHTML(); if (!reset) el.scrollTop = y; }
-function openColl(seg = 'cards', folder = 'all'){ ui.cseg = seg; ui.folder = folder; renderColl(true); $('#coll').classList.add('on'); $('#coll').scrollTop = 0; haptic(); }
+function openColl(seg = 'cards', folder = 'all'){ ui.cseg = seg; ui.folder = folder; renderColl(true); $('#coll').classList.add('on'); $('#coll').scrollTop = 0; hlTabs(); haptic(); }
 function closeColl(){ $('#coll').classList.remove('on'); const y = $('#view').scrollTop; renderTab(false); $('#view').scrollTop = y; }
 
 /* ---------------- feuilles du bas ---------------- */
@@ -637,7 +696,7 @@ const SHEETS = {
     <button class="choice on" data-act="close-sheet"><span class="gi"><img src="assets/game-pokemon.png" alt=""></span>Pokémon<span class="ck">${ICON.check}</span></button>
     <button class="choice" disabled><span class="gi">OP</span>One Piece<span class="val" style="margin-left:auto;color:#666;font-size:13px">Bientôt</span></button>
     <button class="choice" disabled><span class="gi">LO</span>Lorcana<span class="val" style="margin-left:auto;color:#666;font-size:13px">Bientôt</span></button>
-    <div class="sub" style="margin-top:14px">L'anneau autour du logo montre tes tâches terminées : ${TASKS.filter(t => S.claimed[t.id]).length}/${TASKS.length}.</div>`,
+    <div class="sub" style="margin-top:14px">Le cercle en haut à droite ouvre ton profil. L'anneau montre tes badges : ${TASKS.filter(t => S.claimed[t.id]).length}/${TASKS.length}.</div>`,
   add: () => `<h3>Ajouter une carte</h3><div class="sub">Scanne-la ou cherche-la dans le catalogue</div>
     <div class="big-choice">
       <button data-act="scan"><span class="ic">${ICON.cam}</span><span><b>Scanner</b><br><span>Avec l'appareil photo</span></span></button>
@@ -671,27 +730,84 @@ function addCard(id, via){
   ui.tab = 'home'; ui.q = ''; $('#q').value = '';
   renderTab(); $('#view').scrollTo({ top:0 });
 }
-let stream = null, scanPick = null;
-async function openScan(){
+let stream = null, scanPick = null, labPick = null;
+const SMSG = { scan:['Place ta carte dans le cadre'], lab:['Grade Lab · 1/2 : photographie le recto', 'Grade Lab · 2/2 : photographie le verso'] };
+async function openScan(mode = 'scan'){
   closeSheet();
+  ui.smode = mode; ui.labStep = 0;
   const sc = $('#scan');
   sc.className = 'scan on';
   sc.innerHTML = `<div class="fake"></div><video playsinline muted autoplay></video>
-    <div class="sbar"><button class="rb" data-act="close-scan" aria-label="Fermer">${ICON.x}</button><span style="font-weight:600">Scanner</span><span style="width:40px"></span></div>
+    <div class="sbar"><button class="rb" data-act="close-scan" aria-label="Fermer">${ICON.x}</button>
+      <div class="mseg" id="mseg"><button data-act="smode" data-k="scan">Scanner</button><button data-act="smode" data-k="lab">Grade Lab</button></div><span style="width:40px"></span></div>
     <div class="frame"><i></i><i></i><i></i><i></i><div class="laser"></div></div>
-    <div class="msg" id="scanMsg">Place ta carte dans le cadre</div>
-    <button class="shutter" data-act="shoot" aria-label="Scanner"></button>
+    <div class="msg" id="scanMsg"></div>
+    <button class="shutter" data-act="shoot" aria-label="Photographier"></button>
     <button class="demo" data-act="shoot">Carte démo</button>
     <div class="reveal" id="reveal"></div>`;
+  setSMode(mode);
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false });
     const v = sc.querySelector('video'); if (v) v.srcObject = stream;
   } catch { const m = $('#scanMsg'); if (m) m.textContent = 'Caméra indisponible : utilise la carte démo'; }
 }
+function setSMode(k){
+  ui.smode = k; ui.labStep = 0;
+  document.querySelectorAll('#mseg button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  const r = $('#reveal'); if (r){ r.classList.remove('on'); r.classList.remove('lab'); }
+  const m = $('#scanMsg'); if (m) m.textContent = SMSG[k][0];
+}
 function stopStream(){ if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; } }
 function closeScan(){ stopStream(); $('#scan').className = 'scan'; setTimeout(() => { if (!$('#scan').classList.contains('on')) $('#scan').innerHTML = ''; }, 350); }
+
+/* Grade Lab : estimation simulée à partir de la carte (pas d'analyse d'image dans ce prototype) */
+const GRADE_MULT = { 6:.8, 7:1.1, 8:1.4, 9:1.9, 10:3.4 };
+const GRADE_FEE = 40;
+const DEFECTS = {
+  Centrage:['Centrage 55/45, à peine décalé', 'Centrage 62/38, décalé vers la gauche'],
+  Coins:['Coin haut droit très légèrement émoussé', 'Deux coins émoussés, en bas'],
+  Bords:['Petit blanchiment sur le bord du bas', 'Blanchiment visible sur deux bords'],
+  Surface:['Fines rayures visibles à la lumière rasante', 'Rayures et une marque d\'impression'],
+};
+function gradeCalc(c){
+  const r = rng(c.seed * 31 + 5), base = 7.6 + r() * 1.9;
+  const sub = ['Centrage', 'Coins', 'Bords', 'Surface'].map(n => { const v = Math.max(6, Math.min(10, Math.round((base + (r() - .5) * 1.4) * 2) / 2)); return { n, v, d: v >= 9.5 ? 'Aucun défaut visible' : DEFECTS[n][v >= 8.5 ? 0 : 1] }; });
+  const avg = sub.reduce((t, x) => t + x.v, 0) / 4, lo = Math.max(6, Math.floor(avg - .5)), hi = Math.min(10, lo + 1);
+  const spread = Math.max(...sub.map(x => x.v)) - Math.min(...sub.map(x => x.v));
+  const expected = c.price * (GRADE_MULT[lo] + GRADE_MULT[hi]) / 2, gain = expected - c.price - GRADE_FEE;
+  return { c, sub, lo, hi, conf: spread <= 1 ? 'Bonne' : 'Moyenne', expected, gain };
+}
+function labShoot(){
+  const sc = $('#scan'); sc.classList.add('busy'); haptic(15);
+  if (ui.labStep === 0){
+    $('#scanMsg').textContent = 'Recto enregistré…';
+    setTimeout(() => { sc.classList.remove('busy'); ui.labStep = 1; $('#scanMsg').textContent = SMSG.lab[1]; }, 800);
+    return;
+  }
+  $('#scanMsg').textContent = 'La carte entre dans le slab…';
+  const pool = S.items.length ? S.items.map(i => byId(i.id)) : CATALOG;
+  labPick = gradeCalc(pool[Math.floor(Math.random() * pool.length)]);
+  setTimeout(() => {
+    sc.classList.remove('busy'); $('#scanMsg').textContent = '';
+    const g = labPick, c = g.c, r = $('#reveal');
+    r.classList.add('lab');
+    r.innerHTML = `<div class="labtop"><div class="slab"><img src="${c.img}" alt=""></div>
+        <div><div class="lbl">NOTE ESTIMÉE</div><div class="big2">PSA ${g.lo} – ${g.hi}</div><div class="s">Confiance : ${g.conf}</div></div></div>
+      <div class="labsub">${g.sub.map((x, i) => `<div class="lrow" style="--i:${i}"><span class="sp"><b>${x.n}</b><span class="s" style="display:block">${esc(x.d)}</span></span><b class="nt">${x.v.toFixed(1)}</b></div>`).join('')}</div>
+      <div class="labeur lrow" style="--i:4">
+        <div class="calc"><span>Valeur brute (NM)</span><b>${money(c.price)}</b></div>
+        <div class="calc"><span>Valeur attendue gradée</span><b>${money(g.expected)}</b></div>
+        <div class="calc"><span>Frais estimés (grading + envoi)</span><b>−${money(GRADE_FEE)}</b></div>
+        <div class="calc tot"><span>Gain attendu</span><b style="color:${g.gain >= 0 ? 'var(--green)' : 'var(--red)'}">${g.gain >= 0 ? '+' : '−'}${money(Math.abs(g.gain))}</b></div>
+      </div>
+      <div class="fine lrow" style="--i:5">Estimation faite à partir des photos : un vrai grader peut noter autrement. Pas un conseil d'investissement.</div>
+      <div class="acts"><button class="btn g" data-act="rescan">Fermer</button><button class="btn w" data-act="lab-save">Enregistrer sur la fiche</button></div>`;
+    r.classList.add('on'); haptic([20, 40, 60]);
+  }, 2200);
+}
 function shoot(){
   const sc = $('#scan'); if (sc.classList.contains('busy')) return;
+  if (ui.smode === 'lab') return labShoot();
   sc.classList.add('busy'); $('#scanMsg').textContent = 'Analyse en cours…'; haptic(15);
   // pas de vraie reconnaissance dans ce prototype : on tire une carte du catalogue, en priorité une que tu n'as pas
   const missing = CATALOG.filter(c => !S.items.some(i => i.id === c.id));
@@ -700,6 +816,7 @@ function shoot(){
   setTimeout(() => {
     sc.classList.remove('busy'); $('#scanMsg').textContent = '';
     const c = scanPick, r = $('#reveal');
+    r.classList.remove('lab');
     r.innerHTML = `<div class="mount" id="rMount"></div>
       <div class="gain"><b>+${money(c.price)}</b>${esc(c.name)} · ${esc(c.set)}</div>
       <div class="acts"><button class="btn g" data-act="rescan">Rescanner</button><button class="btn w" data-act="keep">Ajouter</button></div>`;
@@ -714,7 +831,14 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
   const a = b.dataset.act;
   switch (a){
-    case 'tab': closeSheet(); if (ui.detail){ $('#push').classList.remove('on'); ui.detail = null; } $('#coll').classList.remove('on'); goTab(b.dataset.tab); break;
+    case 'tab': closeSheet(); if (ui.detail){ $('#push').classList.remove('on'); ui.detail = null; }
+      if (b.dataset.tab === 'coll'){ if ($('#coll').classList.contains('on')) $('#coll').scrollTo({ top:0, behavior:'smooth' }); else openColl('cards'); break; }
+      $('#coll').classList.remove('on'); goTab(b.dataset.tab); hlTabs(); break;
+    case 'recent': ui.q = b.dataset.t; $('#q').value = ui.q; renderTab(false); break;
+    case 'clear-recent': S.recent = []; save(); renderTab(false); break;
+    case 'trade': { const l = ui.trade[b.dataset.side], id = b.dataset.id, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); const y = $('#view').scrollTop; renderTab(false); $('#view').scrollTop = y; } break;
+    case 'smode': setSMode(b.dataset.k); break;
+    case 'lab-save': { const g = labPick && S.grade; if (g){ g[labPick.c.id] = { lo:labPick.lo, hi:labPick.hi, conf:labPick.conf, gain:labPick.gain, at:Date.now() }; save(); toast('Enregistré sur la fiche de la carte'); b.disabled = true; b.textContent = 'Enregistré'; } } break;
     case 'coll-cards': openColl('cards'); break;
     case 'coll-sets': openColl('sets'); break;
     case 'close-coll': closeColl(); break;
@@ -732,8 +856,7 @@ document.addEventListener('click', e => {
     case 'sheet': openSheet(b.dataset.sheet); break;
     case 'close-sheet': closeSheet(); break;
     case 'sort': S.sort = b.dataset.k; save(); closeSheet(); if (ui.tab !== 'home') ui.tab = 'home'; renderTab(); break;
-    case 'open': openDetail(b.dataset.id); break;
-    case 'goto-profile': goTab('profile'); break;
+    case 'open': if (ui.tab === 'search' && ui.q) addRecent(ui.q); openDetail(b.dataset.id); break;
     case 'zoom-open': { const id = b.dataset.id; closeZoom(); setTimeout(() => openDetail(id), 250); } break;
     case 'close-detail': closeDetail(); break;
     case 'range': ui.range = b.dataset.r; openDetail(ui.detail, false); break;
@@ -743,16 +866,15 @@ document.addEventListener('click', e => {
     case 'remove': if (confirm('Retirer cette carte de ta collection ?')){ S.items = S.items.filter(i => i.id !== ui.detail); save(); closeDetail(); toast('Carte retirée'); } break;
     case 'clear-q': ui.q = ''; $('#q').value = ''; renderTab(false); break;
     case 'task': { const t = TASKS.find(x => x.id === b.dataset.id), st = taskState(t);
-      if (st === 'ready'){ S.claimed[t.id] = 1; S.xp += t.xp; save(); haptic(25); toast(`+${t.xp} XP`); renderTab(false); }
-      else if (st === 'todo'){ ({ scan:() => openScan(), add3:() => openSheet('add'), view:() => goTab('home'), alert:() => goTab('home'), search:() => $('#q').focus(), value:() => openSheet('add') })[t.id](); } } break;
-    case 'scope': ui.scope = b.dataset.k; renderTab(false); break;
+      if (st === 'ready'){ S.claimed[t.id] = 1; save(); haptic(25); toast('Badge débloqué'); renderTab(false); }
+      else if (st === 'todo'){ ({ scan:() => openScan(), add3:() => openScan(), view:() => goTab('home'), alert:() => goTab('home'), search:() => goTab('search'), value:() => openScan() })[t.id](); } } break;
     case 'notif': S.notif = !S.notif; save(); renderTab(false); break;
     case 'currency': S.currency = S.currency === '€' ? '$' : '€'; save(); renderTab(false); toast('Devise : ' + (S.currency === '€' ? 'euro' : 'dollar')); break;
     case 'reset': if (confirm('Remettre la démo à zéro ?')){ localStorage.removeItem(KEY); S = DEFAULT(); ui.q = ''; $('#q').value = ''; ui.tab = 'home'; renderTab(); toast('Démo réinitialisée'); } break;
     case 'scan': openScan(); break;
     case 'close-scan': closeScan(); break;
     case 'shoot': shoot(); break;
-    case 'rescan': $('#reveal').classList.remove('on'); $('#scanMsg').textContent = 'Place ta carte dans le cadre'; break;
+    case 'rescan': $('#reveal').classList.remove('on'); ui.labStep = 0; $('#scanMsg').textContent = SMSG[ui.smode][0]; break;
     case 'keep': { const id = scanPick.id; closeScan(); addCard(id, 'scan'); } break;
     case 'add-card': closeSheet(); if (ui.detail){ $('#push').classList.remove('on'); ui.detail = null; } $('#coll').classList.remove('on'); addCard(b.dataset.id, 'search'); break;
   }
@@ -760,14 +882,14 @@ document.addEventListener('click', e => {
 $('#veil').addEventListener('click', closeZoom);
 const q = $('#q');
 let searched = false;
-q.addEventListener('focus', () => { if (ui.tab !== 'home'){ ui.tab = 'home'; renderTab(); } });
+q.addEventListener('focus', () => { if (ui.tab !== 'home' && ui.tab !== 'search'){ $('#coll').classList.remove('on'); goTab('search'); } });
 q.addEventListener('input', () => {
   ui.q = q.value; if (!searched && ui.q.trim()){ searched = true; S.stats.searches++; save(); }
   if (!ui.q) searched = false;
-  if (ui.tab !== 'home') ui.tab = 'home';
+  if (ui.tab !== 'home' && ui.tab !== 'search') ui.tab = 'search';
   renderTab(false);
 });
-q.addEventListener('keydown', e => { if (e.key === 'Enter') q.blur(); if (e.key === 'Escape'){ q.value = ''; q.dispatchEvent(new Event('input')); q.blur(); } });
+q.addEventListener('keydown', e => { if (e.key === 'Enter'){ addRecent(q.value); if (ui.tab === 'search') renderTab(false); q.blur(); } if (e.key === 'Escape'){ q.value = ''; q.dispatchEvent(new Event('input')); q.blur(); } });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('#scan').classList.contains('on')) closeScan();

@@ -57,8 +57,9 @@ Dans `app.js` :
 - `CATALOG` : les cartes. Pour en ajouter une : image, prix de départ, trois couleurs de lueur (`glow`), une graine (`seed`, qui fabrique l'historique de prix) et `holo` (la rareté, qui choisit le reflet). `cutout` et `aspect` servent aux images détourées, comme Aurore. Un nouveau set s'ajoute aussi dans `SETS`.
 - `HIST` : 366 prix par carte, générés. C'est l'endroit à remplacer par de vrais prix.
 - `S` : ce qui est sauvegardé dans le navigateur (`localStorage`, clé `opal-proto-v2`). `ui` : l'état de l'écran, non sauvegardé.
-- `V.home`, `V.tasks`, `V.ranks`, `V.profile` : le HTML de chaque onglet. `renderTab()` redessine l'onglet en entier.
+- `V.home`, `V.search`, `V.market`, `V.profile` : le HTML de chaque écran (le profil n'a pas d'onglet : il s'ouvre par le cercle du haut ; la collection est un calque, `openColl()`). `renderTab()` redessine l'onglet en entier.
 - `homeMore()` : les stats sous les panneaux de l'accueil.
+- `openScan()`, `shoot()`, `labShoot()` et `gradeCalc()` : le scan et le Grade Lab.
 - `openDetail()` et `detailHTML()` : la fiche carte. `openColl()` et `collHTML()` : l'écran Collection.
 - `holo()` crée une carte animée, `spin()` la fait tourner, `gcHolos()` libère celles qui ont quitté la page.
 - Un seul écouteur de clic lit `data-act` : pour un nouveau bouton, ajoute un `case`.

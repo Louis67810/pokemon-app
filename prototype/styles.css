@@ -200,21 +200,6 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none}
 .seg{display:flex;padding:4px;border-radius:999px;background:#111;gap:2px;margin-bottom:16px}
 .seg button{flex:1;height:34px;border-radius:999px;font-size:13.5px;font-weight:500;color:#777;transition:all .25s var(--ease)}
 .seg button.on{background:rgba(255,255,255,.1);color:#fff}
-.rank{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid #151515}
-.rank:last-child{border-bottom:0}
-.rank .n{width:26px;text-align:center;font-weight:700;color:#666;font-variant-numeric:tabular-nums}
-.rank .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#111}
-.rank .nm{font-weight:600}
-.rank .s{color:#777;font-size:12.5px}
-.rank .v{font-weight:600;font-variant-numeric:tabular-nums}
-.rank.me{background:rgba(255,255,255,.06);border-radius:16px;border-bottom-color:transparent}
-.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:6px 0 18px}
-.podium div{text-align:center}
-.podium .av{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:700;color:#111;font-size:19px}
-.podium .p1 .av{width:66px;height:66px;font-size:23px;box-shadow:0 0 0 3px #080808,0 0 0 5px #e8c547}
-.podium .blk{margin-top:8px;border-radius:16px 16px 6px 6px;background:linear-gradient(#1d1d1d,#101010);display:grid;place-items:center;font-weight:700;color:#999;font-size:20px}
-.podium .nm{font-weight:600;font-size:13.5px}
-.podium .v{font-size:12.5px;color:#888}
 .prof{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:22px}
 .prof .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#3A7DBA,#D999C3 60%,#DCBB00);display:grid;place-items:center;font-size:32px;font-weight:700;color:#111;margin-bottom:12px}
 .prof input{text-align:center;font-size:24px;font-weight:700;letter-spacing:-.02em;width:240px;border-radius:10px;padding:2px 6px}
@@ -464,3 +449,38 @@ html.shot *,html.shot *::before,html.shot *::after{animation:none!important;tran
 .fold b{display:block;color:#F5F5F5}.fold b span{color:#777;font-weight:400}
 .vbox .inv>*{white-space:nowrap}
 span.bar{display:block}
+
+/* ---------- onglets : Accueil · Recherche · Scan · Collection · Marché ---------- */
+.tab{font-size:12.5px;letter-spacing:-.01em}
+.screen:has(#coll.on) .tabbar{z-index:54}
+.screen:has(#coll.on) .fade{z-index:53}
+
+/* ---------- Recherche, Marché ---------- */
+.rimg{width:40px;aspect-ratio:128/180;object-fit:cover;border-radius:4px;flex:none}
+.dayc{display:flex;gap:16px;align-items:center;width:100%;text-align:left;margin-bottom:4px}
+.dayc img{width:92px;aspect-ratio:128/180;object-fit:cover;border-radius:6px;flex:none}
+.verdict{margin-top:6px;padding:14px;border-radius:16px;background:#111;font-weight:600;font-size:14.5px;text-align:center}
+.verdict.ok{color:var(--green)}
+
+/* ---------- scan : choix Scanner / Grade Lab ---------- */
+.mseg{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px)}
+.mseg button{height:32px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:#bbb}
+.mseg button.on{background:#fff;color:#000}
+
+/* ---------- Grade Lab ---------- */
+.reveal.lab{justify-content:flex-start;overflow-y:auto;padding:116px 22px 40px;gap:12px;text-align:left;align-items:stretch}
+.labtop{display:flex;align-items:center;gap:16px}
+.slab{width:86px;flex:none;padding:7px;border-radius:12px;background:linear-gradient(160deg,#2a2a2a,#111);border:1px solid #3a3a3a;box-shadow:0 0 0 1px #000 inset}
+.slab img{display:block;width:100%;border-radius:4px}
+.labsub{display:grid;gap:2px;background:rgba(28,28,28,.6);border-radius:18px;padding:4px 16px}
+.lrow{opacity:0;transform:translateY(-14px);animation:fall .5s var(--ease) forwards;animation-delay:calc(.25s + var(--i) * .3s)}
+@keyframes fall{to{opacity:1;transform:none}}
+.labsub .lrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.labsub .lrow:last-child{border-bottom:0}
+.labsub .nt{font-size:20px;font-variant-numeric:tabular-nums}
+.labeur{background:rgba(28,28,28,.6);border-radius:18px;padding:8px 16px}
+.calc{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px;color:#bbb}
+.calc b{color:#fff;font-variant-numeric:tabular-nums}
+.calc.tot{border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:12px;font-weight:600;color:#fff}
+.reveal.lab.on .acts{animation:fall .5s var(--ease) 2.2s forwards;transform:translateY(-14px)}
+.reveal.lab{background:rgba(0,0,0,.97)}

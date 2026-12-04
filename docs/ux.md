@@ -10,7 +10,7 @@ La colonne « Prototype » dit si l'écran existe dans `prototype/` : ✅ oui, �
 
 Barre flottante de 5 onglets : **Accueil · Recherche · Scan (au centre) · Collection · Marché**. Le **Profil** s'ouvre par l'avatar en haut à droite de l'accueil. La fiche carte s'ouvre depuis partout.
 
-Le prototype suit les onglets de la maquette Figma, qui sont différents : voir [les décisions à prendre](etat-du-prototype.md#décisions-à-prendre).
+Le prototype suit ces onglets ; Figma ne couvre que l'accueil : voir [les décisions à prendre](etat-du-prototype.md#décisions-à-prendre).
 
 ## Vue d'ensemble
 
@@ -21,15 +21,15 @@ Le prototype suit les onglets de la maquette Figma, qui sont différents : voir 
 | Détail d'une composition | ❌ |
 | Alertes de prix (liste) | ❌ |
 | Carte favorite, classeur de la semaine | ❌ |
-| Recherche | 🟡 filtre les cartes possédées, depuis l'en-tête |
+| Recherche | 🟡 catalogue de 3 cartes, récentes, résultats avec prix |
 | Collection : Cartes, Collections, Dossiers, Boosters | 🟡 |
 | Dossier, règles d'un dossier intelligent | 🟡 dossiers fixes, sans éditeur de règles |
 | Set en classeur, toutes les collections | 🟡 liste des sets, sans la grille complète |
-| Wishlist | 🟡 le cœur est enregistré, mais aucun écran ne l'affiche |
+| Wishlist | 🟡 affichée dans le Marché, pas d'écran dédié |
 | Scan et carte trouvée | 🟡 scan simulé |
 | Mode pile, derniers scans | ❌ |
-| Grade Lab | ❌ |
-| Marché, calculateur d'échange | ❌ |
+| Grade Lab | 🟡 simulé, dans le scan |
+| Marché, calculateur d'échange | ✅ données fictives |
 | Fiche carte | ✅ avec des données fictives |
 | Profil et réglages | 🟡 |
 | Carte des scans, badges, récap mensuel, widgets | ❌ |
